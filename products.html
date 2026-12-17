@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Grocery Products | BulkBasket Wholesale Catalog</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom BulkBasket Theme CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-notice-bar text-center">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="d-none d-md-inline"><i class="bi bi-truck me-2"></i><strong>Free Heavy Bulk Delivery</strong> on all orders above ₹2,000</span>
+      <span class="mx-auto mx-md-0"><i class="bi bi-tag-fill me-1 text-warning"></i> Wholesale Special: Use code <strong class="text-white bg-dark px-2 py-0.5 rounded">BULK10</strong> for extra 10% off</span>
+      <div class="d-none d-lg-flex gap-3">
+        <a href="tel:+919876543210" class="text-white"><i class="bi bi-telephone-fill me-1"></i> Helpline: +91 98765 43210</a>
+        <a href="admin.html" class="text-white"><i class="bi bi-shield-lock-fill me-1"></i> Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-main">
+    <div class="container">
+      <a class="navbar-brand-logo" href="index.html">
+        <div class="brand-icon">
+          <i class="bi bi-basket2-fill"></i>
+        </div>
+        <span>Bulk<span style="color: var(--secondary-green);">Basket</span></span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bulkNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="bulkNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="products.html"><i class="bi bi-grid me-1"></i> Products</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-collection me-1"></i> Categories
+            </a>
+            <ul class="dropdown-menu shadow-sm border-0">
+              <li><button class="dropdown-item" onclick="filterByCategory('Rice')"><i class="bi bi-circle-fill me-2 text-success small"></i>Rice (Basmati & Kolam)</button></li>
+              <li><button class="dropdown-item" onclick="filterByCategory('Wheat')"><i class="bi bi-circle-fill me-2 text-success small"></i>Wheat & Atta Flours</button></li>
+              <li><button class="dropdown-item" onclick="filterByCategory('Pulses')"><i class="bi bi-circle-fill me-2 text-success small"></i>Pulses & Lentils</button></li>
+              <li><button class="dropdown-item" onclick="filterByCategory('Oils')"><i class="bi bi-circle-fill me-2 text-success small"></i>Cooking Oils (15L Tins)</button></li>
+              <li><button class="dropdown-item" onclick="filterByCategory('Spices')"><i class="bi bi-circle-fill me-2 text-success small"></i>Spices & Masalas</button></li>
+              <li><button class="dropdown-item" onclick="filterByCategory('Sugar')"><i class="bi bi-circle-fill me-2 text-success small"></i>Sugar & Organic Jaggery</button></li>
+              <li><button class="dropdown-item" onclick="filterByCategory('Dry Fruits')"><i class="bi bi-circle-fill me-2 text-success small"></i>Dry Fruits & Nuts</button></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="orders.html"><i class="bi bi-receipt me-1"></i> My Orders</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html"><i class="bi bi-info-circle me-1"></i> About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i> Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Cart Button -->
+          <a href="cart.html" class="cart-icon-btn">
+            <i class="bi bi-cart3 fs-5"></i>
+            <span class="d-none d-sm-inline">Cart</span>
+            <span class="cart-count-badge">0</span>
+          </a>
+
+          <!-- Dynamic Auth Area -->
+          <div id="navbarAuthArea" class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn btn-outline-green"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+            <a href="register.html" class="btn btn-primary-green"><i class="bi bi-person-plus-fill me-1"></i>Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-4">
+    <div class="container">
+      <!-- Breadcrumb & Header Title -->
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Wholesale Products</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-2 border-bottom">
+        <div>
+          <h1 class="h2 fw-bold mb-1">Wholesale Grocery Catalog</h1>
+          <p class="text-muted mb-0">Showing high-grade grains, oils, staples and spices in bulk commercial packaging.</p>
+        </div>
+        <div class="mt-3 mt-md-0 d-flex align-items-center gap-2">
+          <span class="text-muted small fw-semibold" id="productCountBadge">Loading items...</span>
+        </div>
+      </div>
+
+      <!-- Search & Quick Sort Bar -->
+      <div class="card border-0 shadow-sm p-3 mb-4 rounded-3">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-6 col-md-6">
+            <div class="search-wrapper">
+              <i class="bi bi-search search-icon-inside"></i>
+              <input type="text" id="searchInput" class="form-control" placeholder="Search by product name, category, or grain type (e.g. Basmati, 15L Oil, Toor Dal)..." oninput="handleSearchFilter()">
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-3">
+            <select id="sortSelect" class="form-select" onchange="handleSortChange()">
+              <option value="featured">Sort by: Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+
+          <div class="col-lg-3 col-md-3 text-md-end">
+            <button class="btn btn-outline-secondary w-100" type="button" onclick="resetFilters()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Layout: Sidebar & Products Grid -->
+      <div class="row g-4">
+        <!-- Sidebar Filter Column -->
+        <div class="col-lg-3">
+          <div class="filter-card">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+              <h5 class="fw-bold mb-0"><i class="bi bi-funnel-fill text-success me-2"></i>Categories</h5>
+              <span class="badge bg-light text-dark border">7 Categories</span>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="d-flex flex-column" id="categoryButtonsContainer">
+              <button class="filter-category-btn active" data-category="All" onclick="filterByCategory('All')">
+                <span><i class="bi bi-grid-fill me-2"></i>All Products</span>
+                <span class="badge" id="badge-count-all">0</span>
+              </button>
+              <button class="filter-category-btn" data-category="Rice" onclick="filterByCategory('Rice')">
+                <span><i class="bi bi-circle-fill text-success me-2 small"></i>Rice</span>
+                <span class="badge" id="badge-count-rice">0</span>
+              </button>
+              <button class="filter-category-btn" data-category="Wheat" onclick="filterByCategory('Wheat')">
+                <span><i class="bi bi-circle-fill text-success me-2 small"></i>Wheat & Atta</span>
+                <span class="badge" id="badge-count-wheat">0</span>
+              </button>
+              <button class="filter-category-btn" data-category="Pulses" onclick="filterByCategory('Pulses')">
+                <span><i class="bi bi-circle-fill text-success me-2 small"></i>Pulses & Dals</span>
+                <span class="badge" id="badge-count-pulses">0</span>
+              </button>
+              <button class="filter-category-btn" data-category="Oils" onclick="filterByCategory('Oils')">
+                <span><i class="bi bi-circle-fill text-success me-2 small"></i>Edible Oils</span>
+                <span class="badge" id="badge-count-oils">0</span>
+              </button>
+              <button class="filter-category-btn" data-category="Spices" onclick="filterByCategory('Spices')">
+                <span><i class="bi bi-circle-fill text-success me-2 small"></i>Spices</span>
+                <span class="badge" id="badge-count-spices">0</span>
+              </button>
+              <button class="filter-category-btn" data-category="Sugar" onclick="filterByCategory('Sugar')">
+                <span><i class="bi bi-circle-fill text-success me-2 small"></i>Sugar & Jaggery</span>
+                <span class="badge" id="badge-count-sugar">0</span>
+              </button>
+              <button class="filter-category-btn" data-category="Dry Fruits" onclick="filterByCategory('Dry Fruits')">
+                <span><i class="bi bi-circle-fill text-success me-2 small"></i>Dry Fruits</span>
+                <span class="badge" id="badge-count-dryfruits">0</span>
+              </button>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Wholesale Assurance Card in Sidebar -->
+            <div class="p-3 bg-light rounded-3">
+              <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-shield-check text-success me-1"></i> Bulk Packaging</h6>
+              <p class="small text-muted mb-2">All grains arrive in 5-ply stitched HDPE sacks or food-grade tins with tamper-evident seals.</p>
+              <a href="contact.html" class="small text-success fw-bold">Need customized sack sizes? &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Listing Column -->
+        <div class="col-lg-9">
+          <!-- Active filter pills indicator -->
+          <div class="d-flex align-items-center gap-2 mb-3" id="activeFilterPillArea" style="display: none !important;">
+            <span class="text-muted small">Active filter:</span>
+            <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill d-inline-flex align-items-center gap-2" id="currentFilterPill">
+              Category: All
+              <i class="bi bi-x-circle-fill cursor-pointer" onclick="filterByCategory('All')"></i>
+            </span>
+          </div>
+
+          <!-- Product Grid Output -->
+          <div class="row g-3" id="productsGridContainer">
+            <!-- Rendered by JavaScript -->
+          </div>
+
+          <!-- Empty State (Hidden by default) -->
+          <div id="noProductsFoundState" class="text-center py-5 bg-white rounded-4 border p-4" style="display: none;">
+            <i class="bi bi-search text-muted display-4 mb-3 d-block"></i>
+            <h4 class="fw-bold text-dark">No wholesale products match your search</h4>
+            <p class="text-muted max-w-500 mx-auto mb-4">Try clearing your search terms or selecting another category filter.</p>
+            <button class="btn btn-primary-green" onclick="resetFilters()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i> View All Products
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Universal Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="navbar-brand-logo mb-3" style="color: #ffffff;">
+            <div class="brand-icon">
+              <i class="bi bi-basket2-fill"></i>
+            </div>
+            <span>Bulk<span style="color: var(--secondary-green);">Basket</span></span>
+          </div>
+          <p class="small text-muted mb-3">
+            BulkBasket is an advanced bulk grocery delivery prototype developed for the 5th-Semester Computer Science Engineering Mini Project examination.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-light fs-5"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="cart.html">Wholesale Cart</a></li>
+            <li><a href="about.html">About Project</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-title">Bulk Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=Rice">Rice Sacks (25-50kg)</a></li>
+            <li><a href="products.html?category=Wheat">Wheat & Atta (50kg)</a></li>
+            <li><a href="products.html?category=Pulses">Pulses & Dals (25kg)</a></li>
+            <li><a href="products.html?category=Oils">Cooking Oils (15L Tins)</a></li>
+            <li><a href="products.html?category=Spices">Spices & Chillies (5-10kg)</a></li>
+            <li><a href="products.html?category=Sugar">Refined Sugar & Jaggery</a></li>
+            <li><a href="products.html?category=Dry Fruits">Almonds & Cashews</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title">Contact & Hub</h4>
+          <p class="small text-muted mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i> Central Grain Terminal, Wholesale Market Road, Bengaluru - 560001</p>
+          <p class="small text-muted mb-2"><i class="bi bi-envelope-fill text-success me-2"></i> support@bulkbasket.org</p>
+          <p class="small text-muted mb-3"><i class="bi bi-telephone-fill text-success me-2"></i> +91 98765 43210 (Mon-Sat, 8am-8pm)</p>
+          <div class="p-2 rounded bg-dark border border-secondary text-center small text-light">
+            <i class="bi bi-code-slash text-warning me-1"></i> Phase 1 Mini Project Prototype
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-0 text-muted small">&copy; 2026 BulkBasket Delivery System. All rights reserved.</p>
+        <div class="d-flex gap-3 small text-muted mt-2 mt-md-0">
+          <a href="#" class="text-muted">Privacy Policy</a>
+          <span>•</span>
+          <a href="#" class="text-muted">Terms of Wholesale Service</a>
+          <span>•</span>
+          <a href="admin.html" class="text-muted">Admin Access</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container"></div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- BulkBasket API & Unified JS -->
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+
+  <!-- Products Page Logic -->
+  <script>
+    let activeCategory = "All";
+    let activeSearch = "";
+    let activeSort = "featured";
+    let allProductsCache = [];
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get("category");
+      const searchParam = urlParams.get("search");
+
+      if (catParam) activeCategory = catParam;
+      if (searchParam) {
+        activeSearch = searchParam;
+        const searchInput = document.getElementById("searchInput");
+        if (searchInput) searchInput.value = searchParam;
+      }
+
+      await loadAllProducts();
+    });
+
+    async function loadAllProducts() {
+      const grid = document.getElementById("productsGridContainer");
+      const emptyState = document.getElementById("noProductsFoundState");
+      const countBadge = document.getElementById("productCountBadge");
+      showLoader(grid, "Loading wholesale catalog...");
+      try {
+        const data = await apiRequest("/api/products", { skipAuthRedirect: true });
+        allProductsCache = data.products || [];
+        updateCategoryBadges();
+
+        // If no URL filter/search is active, render directly without a duplicate GET /api/products call
+        if (activeCategory === "All" && !activeSearch && activeSort === "featured") {
+          if (countBadge) {
+            countBadge.textContent = `Showing ${allProductsCache.length} of ${allProductsCache.length} items`;
+          }
+          if (allProductsCache.length === 0) {
+            grid.innerHTML = "";
+            emptyState.style.display = "block";
+          } else {
+            emptyState.style.display = "none";
+            grid.innerHTML = allProductsCache.map(createProductCardHTML).join("");
+          }
+        } else {
+          await renderFilteredProducts();
+        }
+      } catch (err) {
+        grid.innerHTML = `<div class="col-12 text-center py-4 text-danger">${escapeHTML(err.message || "Failed to load products.")}</div>`;
+      }
+    }
+
+    function updateCategoryBadges() {
+      const products = allProductsCache;
+      const countFor = (cat) => products.filter(p => p.category.toLowerCase() === cat.toLowerCase()).length;
+
+      document.getElementById("badge-count-all").textContent = products.length;
+      document.getElementById("badge-count-rice").textContent = countFor("Rice");
+      document.getElementById("badge-count-wheat").textContent = countFor("Wheat");
+      document.getElementById("badge-count-pulses").textContent = countFor("Pulses");
+      document.getElementById("badge-count-oils").textContent = countFor("Oils");
+      document.getElementById("badge-count-spices").textContent = countFor("Spices");
+      document.getElementById("badge-count-sugar").textContent = countFor("Sugar");
+      document.getElementById("badge-count-dryfruits").textContent = countFor("Dry Fruits");
+    }
+
+    function filterByCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll(".filter-category-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-category") === category);
+      });
+      renderFilteredProducts();
+    }
+
+    function handleSearchFilter() {
+      const searchInput = document.getElementById("searchInput");
+      activeSearch = searchInput ? searchInput.value.trim() : "";
+      renderFilteredProducts();
+    }
+
+    function handleSortChange() {
+      const select = document.getElementById("sortSelect");
+      if (select) {
+        activeSort = select.value;
+        renderFilteredProducts();
+      }
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      activeSearch = "";
+      activeSort = "featured";
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) searchInput.value = "";
+      const sortSelect = document.getElementById("sortSelect");
+      if (sortSelect) sortSelect.value = "featured";
+      filterByCategory("All");
+    }
+
+    async function renderFilteredProducts() {
+      const grid = document.getElementById("productsGridContainer");
+      const emptyState = document.getElementById("noProductsFoundState");
+      const countBadge = document.getElementById("productCountBadge");
+
+      const params = new URLSearchParams();
+      if (activeCategory !== "All") params.set("category", activeCategory);
+      if (activeSearch) params.set("search", activeSearch);
+      if (activeSort === "price-low") params.set("sort", "price_asc");
+      else if (activeSort === "price-high") params.set("sort", "price_desc");
+      else if (activeSort === "name") params.set("sort", "name_asc");
+
+      try {
+        const qs = params.toString();
+        const data = await apiRequest(`/api/products${qs ? `?${qs}` : ""}`, { skipAuthRedirect: true });
+        let filtered = data.products || [];
+
+        if (activeSort === "rating") {
+          filtered.sort((a, b) => b.rating - a.rating);
+        }
+
+        if (countBadge) {
+          countBadge.textContent = `Showing ${filtered.length} of ${allProductsCache.length} items`;
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = "";
+          emptyState.style.display = "block";
+        } else {
+          emptyState.style.display = "none";
+          grid.innerHTML = filtered.map(createProductCardHTML).join("");
+        }
+      } catch (err) {
+        grid.innerHTML = `<div class="col-12 text-center py-4 text-danger">${escapeHTML(err.message || "Failed to filter products.")}</div>`;
+      }
+    }
+  </script>
+</body>
+</html>

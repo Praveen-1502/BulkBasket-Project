@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BulkBasket | One-Stop Destination for Bulk Grocery Shopping</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom BulkBasket Theme CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-notice-bar text-center">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="d-none d-md-inline"><i class="bi bi-truck me-2"></i><strong>Free Heavy Bulk Delivery</strong> on all orders above ₹2,000</span>
+      <span class="mx-auto mx-md-0"><i class="bi bi-tag-fill me-1 text-warning"></i> Wholesale Special: Use code <strong class="text-white bg-dark px-2 py-0.5 rounded">BULK10</strong> for extra 10% off</span>
+      <div class="d-none d-lg-flex gap-3">
+        <a href="tel:+919876543210" class="text-white"><i class="bi bi-telephone-fill me-1"></i> Helpline: +91 98765 43210</a>
+        <a href="admin.html" class="text-white"><i class="bi bi-shield-lock-fill me-1"></i> Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-main">
+    <div class="container">
+      <a class="navbar-brand-logo" href="index.html">
+        <div class="brand-icon">
+          <i class="bi bi-basket2-fill"></i>
+        </div>
+        <span>Bulk<span style="color: var(--secondary-green);">Basket</span></span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bulkNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="bulkNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="bi bi-house-door me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="products.html"><i class="bi bi-grid me-1"></i> Products</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-collection me-1"></i> Categories
+            </a>
+            <ul class="dropdown-menu shadow-sm border-0">
+              <li><a class="dropdown-item" href="products.html?category=Rice"><i class="bi bi-circle-fill me-2 text-success small"></i>Rice (Basmati & Kolam)</a></li>
+              <li><a class="dropdown-item" href="products.html?category=Wheat"><i class="bi bi-circle-fill me-2 text-success small"></i>Wheat & Atta Flours</a></li>
+              <li><a class="dropdown-item" href="products.html?category=Pulses"><i class="bi bi-circle-fill me-2 text-success small"></i>Pulses & Lentils</a></li>
+              <li><a class="dropdown-item" href="products.html?category=Oils"><i class="bi bi-circle-fill me-2 text-success small"></i>Cooking Oils (15L Tins)</a></li>
+              <li><a class="dropdown-item" href="products.html?category=Spices"><i class="bi bi-circle-fill me-2 text-success small"></i>Spices & Masalas</a></li>
+              <li><a class="dropdown-item" href="products.html?category=Sugar"><i class="bi bi-circle-fill me-2 text-success small"></i>Sugar & Organic Jaggery</a></li>
+              <li><a class="dropdown-item" href="products.html?category=Dry Fruits"><i class="bi bi-circle-fill me-2 text-success small"></i>Dry Fruits & Nuts</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="orders.html"><i class="bi bi-receipt me-1"></i> My Orders</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html"><i class="bi bi-info-circle me-1"></i> About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i> Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Cart Button -->
+          <a href="cart.html" class="cart-icon-btn">
+            <i class="bi bi-cart3 fs-5"></i>
+            <span class="d-none d-sm-inline">Cart</span>
+            <span class="cart-count-badge">0</span>
+          </a>
+
+          <!-- Dynamic Auth Links (Login / Register or Profile) -->
+          <div id="navbarAuthArea" class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn btn-outline-green"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+            <a href="register.html" class="btn btn-primary-green"><i class="bi bi-person-plus-fill me-1"></i>Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <div class="hero-pill-badge">
+              <i class="bi bi-stars text-warning"></i>
+              <span>India's Leading Direct-from-Mill Bulk Grocery Platform</span>
+            </div>
+            <h1 class="hero-title">
+              Your One-Stop Destination for <span>Bulk Grocery Shopping</span>
+            </h1>
+            <p class="hero-subtitle">
+              Procure wholesale food grains, edible oils, pulses, and dry fruits in bulk sacks & tins. Unmatched wholesale prices for restaurants, caterers, hostel messes, kiranas, and large households.
+            </p>
+
+            <!-- Quick Search Bar in Hero -->
+            <form action="products.html" method="GET" class="hero-search-box">
+              <i class="bi bi-search text-muted ms-2 fs-5"></i>
+              <input type="text" name="search" placeholder="Search bulk rice, 50kg atta, 15L oil tins, pulses..." required>
+              <button type="submit" class="btn btn-primary-green px-4 py-2">
+                Search
+              </button>
+            </form>
+
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="products.html" class="btn btn-primary-green btn-lg px-4 py-3 fw-bold">
+                <i class="bi bi-bag-check-fill me-2"></i> Shop Wholesale Now
+              </a>
+              <a href="about.html" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold">
+                <i class="bi bi-patch-check me-2"></i> Why BulkBasket?
+              </a>
+            </div>
+
+            <div class="hero-feature-tags">
+              <div class="hero-feature-item">
+                <i class="bi bi-check-circle-fill text-success"></i> Guaranteed Mill-Fresh
+              </div>
+              <div class="hero-feature-item">
+                <i class="bi bi-check-circle-fill text-success"></i> Up to 35% Wholesale Savings
+              </div>
+              <div class="hero-feature-item">
+                <i class="bi bi-check-circle-fill text-success"></i> GST Invoices Available
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="hero-card-floating">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="bulk-guarantee-badge">
+                  <i class="bi bi-shield-check me-1"></i> 100% Quality Assurance
+                </span>
+                <span class="text-success fw-bold small"><i class="bi bi-lightning-charge-fill"></i> Fast 24-48hr Dispatch</span>
+              </div>
+              <h4 class="fw-bold mb-3">Top Bulk Staples This Week</h4>
+              
+              <!-- Mini spotlight item 1 -->
+              <div class="d-flex align-items-center gap-3 p-2 bg-light rounded-3 mb-2">
+                <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=120&q=80" alt="Rice" style="width: 55px; height: 55px; border-radius: 8px; object-fit: cover;">
+                <div class="flex-grow-1">
+                  <div class="fw-bold text-dark">Basmati Rice (25kg Sack)</div>
+                  <div class="text-muted small">Wholesale: ₹2,450 <del class="text-danger">₹2,950</del></div>
+                </div>
+                <button class="btn btn-sm btn-primary-green" onclick="addToCart(1, 1)">+ Add</button>
+              </div>
+
+              <!-- Mini spotlight item 2 -->
+              <div class="d-flex align-items-center gap-3 p-2 bg-light rounded-3 mb-3">
+                <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=120&q=80" alt="Oil" style="width: 55px; height: 55px; border-radius: 8px; object-fit: cover;">
+                <div class="flex-grow-1">
+                  <div class="fw-bold text-dark">Sunflower Oil (15L Tin)</div>
+                  <div class="text-muted small">Wholesale: ₹1,890 <del class="text-danger">₹2,250</del></div>
+                </div>
+                <button class="btn btn-sm btn-primary-green" onclick="addToCart(9, 1)">+ Add</button>
+              </div>
+
+              <div class="p-3 border rounded-3 bg-white">
+                <div class="d-flex align-items-center gap-2 text-dark fw-bold small">
+                  <i class="bi bi-building-check text-success fs-5"></i>
+                  <span>Serving Over 500+ Institutions & Caterers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics / Stats Bar -->
+    <section class="stats-bar">
+      <div class="container">
+        <div class="row">
+          <div class="col-6 col-md-3 stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Wholesale Products</div>
+          </div>
+          <div class="col-6 col-md-3 stat-item">
+            <div class="stat-number">10,000+</div>
+            <div class="stat-label">Bulk Orders Delivered</div>
+          </div>
+          <div class="col-6 col-md-3 stat-item">
+            <div class="stat-number">35%</div>
+            <div class="stat-label">Average Cost Savings</div>
+          </div>
+          <div class="col-6 col-md-3 stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Priority Logistics</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Categories Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center section-header">
+          <span class="section-tag">Direct From Sourcing Hubs</span>
+          <h2 class="section-title">Explore Grocery Categories</h2>
+          <p class="section-subtitle">
+            Premium wholesale grades selected specifically for commercial kitchens, retail shelves, and large pantry stocking.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- 1. Rice -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <a href="products.html?category=Rice" class="category-card">
+              <div class="category-icon-wrapper">
+                <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=200&q=80" alt="Rice">
+              </div>
+              <h3 class="category-title">Rice</h3>
+              <p class="category-count">Basmati, Kolam & Sona (25-50kg)</p>
+            </a>
+          </div>
+
+          <!-- 2. Wheat -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <a href="products.html?category=Wheat" class="category-card">
+              <div class="category-icon-wrapper">
+                <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=200&q=80" alt="Wheat">
+              </div>
+              <h3 class="category-title">Wheat & Atta</h3>
+              <p class="category-count">Sharbati, Chakki Atta & Maida</p>
+            </a>
+          </div>
+
+          <!-- 3. Pulses -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <a href="products.html?category=Pulses" class="category-card">
+              <div class="category-icon-wrapper">
+                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=200&q=80" alt="Pulses">
+              </div>
+              <h3 class="category-title">Pulses & Dals</h3>
+              <p class="category-count">Toor, Moong & Chana (10-25kg)</p>
+            </a>
+          </div>
+
+          <!-- 4. Oils -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <a href="products.html?category=Oils" class="category-card">
+              <div class="category-icon-wrapper">
+                <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=200&q=80" alt="Oils">
+              </div>
+              <h3 class="category-title">Edible Oils</h3>
+              <p class="category-count">Sunflower, Mustard (15L Tins)</p>
+            </a>
+          </div>
+
+          <!-- 5. Spices -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <a href="products.html?category=Spices" class="category-card">
+              <div class="category-icon-wrapper">
+                <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=200&q=80" alt="Spices">
+              </div>
+              <h3 class="category-title">Spices & Seasoning</h3>
+              <p class="category-count">Turmeric, Chillies & Cumin (5-10kg)</p>
+            </a>
+          </div>
+
+          <!-- 6. Sugar -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <a href="products.html?category=Sugar" class="category-card">
+              <div class="category-icon-wrapper">
+                <img src="https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=200&q=80" alt="Sugar">
+              </div>
+              <h3 class="category-title">Sugar & Jaggery</h3>
+              <p class="category-count">Sulphur-free Sugar (50kg) & Jaggery</p>
+            </a>
+          </div>
+
+          <!-- 7. Dry Fruits -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <a href="products.html?category=Dry Fruits" class="category-card">
+              <div class="category-icon-wrapper">
+                <img src="https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=200&q=80" alt="Dry Fruits">
+              </div>
+              <h3 class="category-title">Dry Fruits & Nuts</h3>
+              <p class="category-count">Almonds & Cashews (10kg Cartons)</p>
+            </a>
+          </div>
+
+          <!-- 8. View All Link -->
+          <div class="col-6 col-md-4 col-lg-3">
+            <a href="products.html" class="category-card d-flex flex-column justify-content-center align-items-center bg-light">
+              <div class="category-icon-wrapper bg-white text-success">
+                <i class="bi bi-arrow-right-circle-fill fs-1"></i>
+              </div>
+              <h3 class="category-title">View All Staples</h3>
+              <p class="category-count text-success fw-bold">Browse Catalog &rarr;</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Wholesale Products Section -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+          <div>
+            <span class="section-tag">Top Volume Sellers</span>
+            <h2 class="section-title mb-1">Popular Bulk Products</h2>
+            <p class="text-muted mb-0">High-demand staples ready for immediate dispatch and doorstep delivery.</p>
+          </div>
+          <a href="products.html" class="btn btn-outline-green mt-3 mt-md-0 fw-bold">
+            View All Products <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+        <!-- Dynamic Product Grid loaded by JS -->
+        <div class="row g-4" id="homePopularProductsContainer">
+          <!-- Rendered via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose BulkBasket Section -->
+    <section class="py-5" style="background-color: var(--bg-muted);">
+      <div class="container">
+        <div class="text-center section-header">
+          <span class="section-tag">The Bulk Advantage</span>
+          <h2 class="section-title">Why Choose BulkBasket?</h2>
+          <p class="section-subtitle">
+            We bridge the gap between agricultural producers and bulk consumers with robust supply chains and digital transparency.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-box">
+              <div class="feature-icon-box">
+                <i class="bi bi-cash-stack"></i>
+              </div>
+              <h3 class="feature-title">Unmatched Wholesale Rates</h3>
+              <p class="feature-desc">
+                By bypassing distributors and layers of middlemen, we pass on direct savings up to 35% on every sack and carton.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-box">
+              <div class="feature-icon-box">
+                <i class="bi bi-truck-flatbed"></i>
+              </div>
+              <h3 class="feature-title">Heavy Fleet Logistics</h3>
+              <p class="feature-desc">
+                Dedicated commercial transport handles heavy 25kg to 500kg payloads safely to your kitchen or storage warehouse.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-box">
+              <div class="feature-icon-box">
+                <i class="bi bi-patch-check-fill"></i>
+              </div>
+              <h3 class="feature-title">Lab-Tested Quality</h3>
+              <p class="feature-desc">
+                Every batch undergoes moisture testing, grain sorting, and food-grade hygiene inspection before being packed.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-box">
+              <div class="feature-icon-box">
+                <i class="bi bi-receipt"></i>
+              </div>
+              <h3 class="feature-title">GST Invoices & Credit</h3>
+              <p class="feature-desc">
+                Streamlined input tax credit compliance for registered businesses, restaurants, and educational trusts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who We Serve Section -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="section-tag">Tailored Bulk Solutions</span>
+            <h2 class="section-title">Serving diverse sectors across India</h2>
+            <p class="text-muted mb-4">
+              Whether you cook 1,000 meals a day or manage grocery replenishment for an entire hostel campus, BulkBasket scales to your inventory demands.
+            </p>
+
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div class="bg-success-subtle text-success p-2 rounded-circle">
+                <i class="bi bi-shop fs-4"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold mb-1">Restaurants & Cloud Kitchens</h5>
+                <p class="text-muted small">Standardized grain quality and consistent wholesale pricing for predictable food costs.</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div class="bg-success-subtle text-success p-2 rounded-circle">
+                <i class="bi bi-mortarboard fs-4"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold mb-1">College Hostels & Mess Facilities</h5>
+                <p class="text-muted small">Monthly scheduled delivery of 50kg atta and rice sacks with doorstep unloading.</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3">
+              <div class="bg-success-subtle text-success p-2 rounded-circle">
+                <i class="bi bi-houses fs-4"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold mb-1">Joint Families & Residential Societies</h5>
+                <p class="text-muted small">Cooperative community bulk purchasing that cuts household grocery bills by thousands.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Bulk Warehouse Logistics" class="img-fluid rounded-4 shadow-lg">
+              <div class="position-absolute bottom-0 start-0 m-4 p-3 bg-white rounded-3 shadow-lg d-flex align-items-center gap-3">
+                <i class="bi bi-award-fill text-warning fs-1"></i>
+                <div>
+                  <div class="fw-bold text-dark">ISO 22000 Certified</div>
+                  <div class="text-muted small">Food Safety & Bulk Logistics Standard</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5" style="background-color: var(--bg-page);">
+      <div class="container">
+        <div class="text-center section-header">
+          <span class="section-tag">Customer Trust</span>
+          <h2 class="section-title">What Our Bulk Buyers Say</h2>
+          <p class="section-subtitle">Real experiences from restaurant owners, mess managers, and wholesale partners.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
+              <div class="text-warning mb-3">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="text-muted italic mb-4">
+                "We operate 3 dining halls catering to 1,200 hostel students. BulkBasket's 50kg Sharbati Atta and Basmati Rice quality has been rock solid. Delivery is on-time every Monday."
+              </p>
+              <div class="d-flex align-items-center gap-3 mt-auto">
+                <div class="brand-icon rounded-circle" style="width: 44px; height: 44px; font-size: 1rem;">
+                  RM
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Ramesh Murthy</h6>
+                  <small class="text-muted">Chief Warden, Apex Campus Mess</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
+              <div class="text-warning mb-3">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="text-muted italic mb-4">
+                "Procuring 15L oil tins and pulses at wholesale rates directly cut our kitchen operational expenses by 22%. The online invoice tracking is super easy for our accounts team."
+              </p>
+              <div class="d-flex align-items-center gap-3 mt-auto">
+                <div class="brand-icon rounded-circle" style="width: 44px; height: 44px; font-size: 1rem;">
+                  SK
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Sanjay Kapoor</h6>
+                  <small class="text-muted">Executive Chef, Tandoor Treats</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
+              <div class="text-warning mb-3">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="text-muted italic mb-4">
+                "Our retail kirana store orders dry fruits and spices in 10kg cartons. The packaging is moisture-proof and our profit margins have doubled compared to local mandi agents."
+              </p>
+              <div class="d-flex align-items-center gap-3 mt-auto">
+                <div class="brand-icon rounded-circle" style="width: 44px; height: 44px; font-size: 1rem;">
+                  AP
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Anil Patel</h6>
+                  <small class="text-muted">Owner, Patel Supermart</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="py-5" style="background: linear-gradient(90deg, #14532d, #166534); color: white;">
+      <div class="container text-center py-4">
+        <h2 class="display-6 fw-bold mb-3">Ready to Upgrade Your Wholesale Sourcing?</h2>
+        <p class="lead mb-4 text-light max-w-700 mx-auto">
+          Create a free account or start placing your bulk grocery order today with zero minimum quantity hassles.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="products.html" class="btn btn-light btn-lg px-4 py-3 fw-bold text-success">
+            <i class="bi bi-grid-3x3-gap-fill me-2"></i> Browse Products
+          </a>
+          <a href="register.html" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold">
+            <i class="bi bi-person-plus-fill me-2"></i> Open Wholesale Account
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Universal Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="navbar-brand-logo mb-3" style="color: #ffffff;">
+            <div class="brand-icon">
+              <i class="bi bi-basket2-fill"></i>
+            </div>
+            <span>Bulk<span style="color: var(--secondary-green);">Basket</span></span>
+          </div>
+          <p class="small text-muted mb-3">
+            BulkBasket is an advanced bulk grocery delivery prototype developed for the 5th-Semester Computer Science Engineering Mini Project examination.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-light fs-5"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="cart.html">Wholesale Cart</a></li>
+            <li><a href="about.html">About Project</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-title">Bulk Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=Rice">Rice Sacks (25-50kg)</a></li>
+            <li><a href="products.html?category=Wheat">Wheat & Atta (50kg)</a></li>
+            <li><a href="products.html?category=Pulses">Pulses & Dals (25kg)</a></li>
+            <li><a href="products.html?category=Oils">Cooking Oils (15L Tins)</a></li>
+            <li><a href="products.html?category=Spices">Spices & Chillies (5-10kg)</a></li>
+            <li><a href="products.html?category=Sugar">Refined Sugar & Jaggery</a></li>
+            <li><a href="products.html?category=Dry Fruits">Almonds & Cashews</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title">Contact & Hub</h4>
+          <p class="small text-muted mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i> Central Grain Terminal, Wholesale Market Road, Bengaluru - 560001</p>
+          <p class="small text-muted mb-2"><i class="bi bi-envelope-fill text-success me-2"></i> support@bulkbasket.org</p>
+          <p class="small text-muted mb-3"><i class="bi bi-telephone-fill text-success me-2"></i> +91 98765 43210 (Mon-Sat, 8am-8pm)</p>
+          <div class="p-2 rounded bg-dark border border-secondary text-center small text-light">
+            <i class="bi bi-code-slash text-warning me-1"></i> Phase 1 Mini Project Prototype
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-0 text-muted small">&copy; 2026 BulkBasket Delivery System. All rights reserved.</p>
+        <div class="d-flex gap-3 small text-muted mt-2 mt-md-0">
+          <a href="#" class="text-muted">Privacy Policy</a>
+          <span>•</span>
+          <a href="#" class="text-muted">Terms of Wholesale Service</a>
+          <span>•</span>
+          <a href="admin.html" class="text-muted">Admin Access</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container"></div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- BulkBasket API & Unified JS -->
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+
+  <!-- Page Specific Script to render popular products from SQLite API -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const container = document.getElementById("homePopularProductsContainer");
+      if (!container) return;
+
+      showLoader(container, "Loading wholesale products...");
+      try {
+        const data = await apiRequest("/api/products", { skipAuthRedirect: true });
+        const products = data.products || [];
+        const preferredIds = [1, 4, 6, 9, 12, 14, 16, 10];
+        let featured = preferredIds
+          .map((id) => products.find((p) => p.id === id))
+          .filter(Boolean);
+
+        if (featured.length < 8) {
+          for (const p of products) {
+            if (!featured.some((f) => f.id === p.id)) {
+              featured.push(p);
+              if (featured.length >= 8) break;
+            }
+          }
+        }
+
+        container.innerHTML = featured.map(createProductCardHTML).join("");
+      } catch (err) {
+        container.innerHTML = `<div class="col-12 text-center py-4 text-danger">${escapeHTML(err.message || "Failed to load products.")}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Operations Portal | BulkBasket Management System</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom BulkBasket Theme CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+  <!-- Admin Top Bar -->
+  <header class="navbar navbar-expand-lg navbar-dark bg-dark py-2 px-3 border-bottom border-secondary">
+    <div class="container-fluid">
+      <a class="navbar-brand-logo text-white d-flex align-items-center gap-2" href="admin.html">
+        <div class="brand-icon bg-success" style="width: 36px; height: 36px; font-size: 1.1rem;">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <span class="fs-5">BulkBasket <span class="badge bg-success-subtle text-success fs-6 border border-success ms-2">Admin Hub</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <a href="index.html" class="btn btn-outline-light btn-sm">
+          <i class="bi bi-box-arrow-up-right me-1"></i> View Live Store
+        </a>
+        <div class="dropdown">
+          <button class="btn btn-dark btn-sm dropdown-toggle d-flex align-items-center gap-2 border-secondary" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle text-success fs-5"></i>
+            <span>Admin Control</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+            <li><h6 class="dropdown-header">Operations Manager</h6></li>
+            <li><span class="dropdown-item-text text-muted small">admin@bulkbasket.com</span></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="index.html"><i class="bi bi-house me-2"></i>Store Front</a></li>
+            <li><button class="dropdown-item text-danger" onclick="logoutUser()"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Access Guard (Shown if not signed in as Admin) -->
+  <div id="adminAccessGuard" class="container py-5" style="display: none;">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 text-center">
+          <div class="brand-icon mx-auto mb-3 bg-danger" style="width: 64px; height: 64px; font-size: 1.8rem;">
+            <i class="bi bi-shield-lock-fill"></i>
+          </div>
+          <h3 class="fw-bold text-dark mb-2">Admin Authentication Required</h3>
+          <p class="text-muted small mb-4" id="adminGuardReason">
+            Only authorized BulkBasket Operations Administrators can access the management portal.
+          </p>
+          <div class="d-grid gap-2">
+            <a href="login.html?redirect=admin.html" class="btn btn-primary-green py-2 fw-bold">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Sign In as Admin
+            </a>
+            <a href="index.html" class="btn btn-outline-secondary py-2">
+              <i class="bi bi-house me-1"></i> Return to Storefront
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid" id="adminWorkspaceContainer">
+    <div class="row">
+      <!-- Admin Sidebar Navigation -->
+      <nav class="col-md-3 col-lg-2 d-md-block admin-sidebar bg-white shadow-sm">
+        <div class="position-sticky pt-3">
+          <div class="px-3 mb-3">
+            <span class="text-uppercase small fw-bold text-muted letter-spacing-1">Management Views</span>
+          </div>
+          <ul class="nav flex-column gap-1">
+            <li class="nav-item">
+              <a class="admin-nav-item active" href="#tab-overview" data-bs-toggle="tab" onclick="switchAdminTab('overview')">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard Overview</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="admin-nav-item" href="#tab-orders" data-bs-toggle="tab" onclick="switchAdminTab('orders')">
+                <i class="bi bi-box2-fill"></i>
+                <span>Order Management</span>
+                <span class="badge bg-primary ms-auto" id="sidebarOrderCount">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="admin-nav-item" href="#tab-products" data-bs-toggle="tab" onclick="switchAdminTab('products')">
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+                <span>Product Catalog</span>
+                <span class="badge bg-secondary ms-auto" id="sidebarProductCount">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="admin-nav-item" href="#tab-customers" data-bs-toggle="tab" onclick="switchAdminTab('customers')">
+                <i class="bi bi-people-fill"></i>
+                <span>Customer Directory</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="admin-nav-item" href="#tab-inquiries" data-bs-toggle="tab" onclick="switchAdminTab('inquiries')">
+                <i class="bi bi-envelope-paper-fill"></i>
+                <span>Contact Inquiries</span>
+                <span class="badge bg-warning text-dark ms-auto" id="sidebarInquiryCount">0</span>
+              </a>
+            </li>
+          </ul>
+
+          <hr class="my-4">
+
+          <div class="p-3 bg-light rounded-3 text-center border">
+            <i class="bi bi-database-check text-success fs-3 mb-1 d-block"></i>
+            <h6 class="fw-bold mb-1">Local State Synced</h6>
+            <p class="small text-muted mb-2">Orders & products update instantly via Web Storage.</p>
+            <button class="btn btn-outline-danger btn-sm w-100" onclick="resetDemoData()">
+              <i class="bi bi-arrow-clockwise me-1"></i> Reset Demo Data
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Admin Content Area -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+        
+        <!-- TAB 1: OVERVIEW -->
+        <section id="tab-overview" class="admin-tab-pane active">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+            <div>
+              <h1 class="h2 fw-bold text-dark">Logistics & Operations Overview</h1>
+              <p class="text-muted mb-0">Live aggregated metrics across active wholesale consignments and catalog stock.</p>
+            </div>
+            <div class="btn-toolbar mb-2 mb-md-0 gap-2">
+              <button type="button" class="btn btn-outline-success btn-sm" onclick="exportDataSummary()">
+                <i class="bi bi-download me-1"></i> Export Report
+              </button>
+              <button type="button" class="btn btn-primary-green btn-sm" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                <i class="bi bi-plus-circle me-1"></i> Add New Product
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Summary Cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="admin-kpi-card">
+                <div class="admin-kpi-icon icon-revenue">
+                  <i class="bi bi-currency-rupee"></i>
+                </div>
+                <div>
+                  <span class="text-muted small fw-bold text-uppercase">Total Revenue</span>
+                  <h3 class="fw-bold mb-0 text-dark" id="kpiRevenue">₹0</h3>
+                  <small class="text-success"><i class="bi bi-arrow-up-right me-1"></i>+18.4% this week</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="admin-kpi-card">
+                <div class="admin-kpi-icon icon-orders">
+                  <i class="bi bi-truck"></i>
+                </div>
+                <div>
+                  <span class="text-muted small fw-bold text-uppercase">Total Orders</span>
+                  <h3 class="fw-bold mb-0 text-dark" id="kpiTotalOrders">0</h3>
+                  <small class="text-primary"><i class="bi bi-box-seam me-1"></i>Wholesale dispatches</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="admin-kpi-card">
+                <div class="admin-kpi-icon icon-products">
+                  <i class="bi bi-layers-fill"></i>
+                </div>
+                <div>
+                  <span class="text-muted small fw-bold text-uppercase">Catalog Items</span>
+                  <h3 class="fw-bold mb-0 text-dark" id="kpiTotalProducts">0</h3>
+                  <small class="text-warning"><i class="bi bi-check2-circle me-1"></i>Across 7 categories</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="admin-kpi-card">
+                <div class="admin-kpi-icon icon-users">
+                  <i class="bi bi-buildings-fill"></i>
+                </div>
+                <div>
+                  <span class="text-muted small fw-bold text-uppercase">Wholesale Buyers</span>
+                  <h3 class="fw-bold mb-0 text-dark" id="kpiTotalBuyers">0</h3>
+                  <small class="text-purple"><i class="bi bi-person-check me-1"></i>Verified Messes & Caterers</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Section inside Overview -->
+          <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+              <h5 class="fw-bold mb-0">Recent Wholesale Consignments</h5>
+              <button class="btn btn-sm btn-outline-secondary" onclick="switchAdminTab('orders')">View All Consignments &rarr;</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Order Ref</th>
+                    <th>Customer / Facility</th>
+                    <th>Date</th>
+                    <th>Units/Sacks</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewRecentOrdersTbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: ORDER MANAGEMENT -->
+        <section id="tab-orders" class="admin-tab-pane" style="display: none;">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+            <div>
+              <h1 class="h2 fw-bold text-dark">Order Management</h1>
+              <p class="text-muted mb-0">Update logistics milestones: Pending &rarr; Dispatched &rarr; Delivered.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <select id="orderStatusFilter" class="form-select form-select-sm" onchange="renderOrdersTable()">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Dispatched">Dispatched</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Order Ref</th>
+                    <th>Client Organization</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total Amount</th>
+                    <th>Payment Mode</th>
+                    <th>Status Transition</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersManagementTbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PRODUCT MANAGEMENT -->
+        <section id="tab-products" class="admin-tab-pane" style="display: none;">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+            <div>
+              <h1 class="h2 fw-bold text-dark">Wholesale Catalog Management</h1>
+              <p class="text-muted mb-0">Add, edit pricing, or remove bulk items from the active procurement storefront.</p>
+            </div>
+            <button class="btn btn-primary-green btn-sm" data-bs-toggle="modal" data-bs-target="#addProductModal">
+              <i class="bi bi-plus-lg me-1"></i> Add New Wholesale Product
+            </button>
+          </div>
+
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Wholesale Pack</th>
+                    <th>Wholesale Rate</th>
+                    <th>MRP</th>
+                    <th>In Stock</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="productsManagementTbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: CUSTOMER DIRECTORY -->
+        <section id="tab-customers" class="admin-tab-pane" style="display: none;">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+            <div>
+              <h1 class="h2 fw-bold text-dark">Wholesale Customer Directory</h1>
+              <p class="text-muted mb-0">Institutional buyers, hostels, restaurant groups, and caterers.</p>
+            </div>
+          </div>
+
+          <div class="row g-4" id="customersDirectoryContainer">
+            <!-- Customer Cards rendered by JS -->
+          </div>
+        </section>
+
+        <!-- TAB 5: CONTACT INQUIRIES -->
+        <section id="tab-inquiries" class="admin-tab-pane" style="display: none;">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+            <div>
+              <h1 class="h2 fw-bold text-dark">Wholesale Contact Inquiries</h1>
+              <p class="text-muted mb-0">Bulk quotations, hostel contracts, and support requests submitted via Contact Us.</p>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Sender</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiriesManagementTbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Product -->
+  <div class="modal fade" id="addProductModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-light border-bottom">
+          <h5 class="modal-title fw-bold text-dark">
+            <i class="bi bi-box-seam text-success me-2"></i> Add New Wholesale Product
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="addProductForm" onsubmit="handleCreateProduct(event)">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label">Product Name *</label>
+                <input type="text" class="form-control" id="newProdName" required placeholder="e.g. Pure Desi Ghee (15 kg Bulk Tin)">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Category *</label>
+                <select class="form-select" id="newProdCategory" required>
+                  <option value="Rice">Rice</option>
+                  <option value="Wheat">Wheat</option>
+                  <option value="Pulses">Pulses</option>
+                  <option value="Oils">Oils</option>
+                  <option value="Spices">Spices</option>
+                  <option value="Sugar">Sugar</option>
+                  <option value="Dry Fruits">Dry Fruits</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Bulk Pack Size *</label>
+                <input type="text" class="form-control" id="newProdPack" required placeholder="e.g. 25 kg Sack / 15L Tin">
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Wholesale Rate (₹) *</label>
+                <input type="number" class="form-control" id="newProdPrice" required min="1" placeholder="e.g. 2100">
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">MRP (₹) *</label>
+                <input type="number" class="form-control" id="newProdMrp" required min="1" placeholder="e.g. 2600">
+              </div>
+
+              <div class="col-md-8">
+                <label class="form-label">Image URL</label>
+                <input type="url" class="form-control" id="newProdImage" placeholder="https://images.unsplash.com/...">
+                <small class="text-muted">Leave blank for default wholesale grain image.</small>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Initial Stock (Packs) *</label>
+                <input type="number" class="form-control" id="newProdStock" required min="0" value="50">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Description / Specifications</label>
+                <textarea class="form-control" id="newProdDesc" rows="3" placeholder="Grain quality, grade, origin, and packaging specifications..."></textarea>
+              </div>
+
+              <div class="col-12 text-end pt-3 border-top">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary-green px-4 fw-bold">
+                  <i class="bi bi-plus-circle me-1"></i> Save to Store Catalog
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Existing Product -->
+  <div class="modal fade" id="editProductModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-light border-bottom">
+          <h5 class="modal-title fw-bold text-dark">
+            <i class="bi bi-pencil-square text-success me-2"></i> Edit Wholesale Product & Stock
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="editProductForm" onsubmit="handleUpdateProduct(event)">
+            <input type="hidden" id="editProdId">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label">Product Name *</label>
+                <input type="text" class="form-control" id="editProdName" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Category *</label>
+                <select class="form-select" id="editProdCategory" required>
+                  <option value="Rice">Rice</option>
+                  <option value="Wheat">Wheat</option>
+                  <option value="Pulses">Pulses</option>
+                  <option value="Oils">Oils</option>
+                  <option value="Spices">Spices</option>
+                  <option value="Sugar">Sugar</option>
+                  <option value="Dry Fruits">Dry Fruits</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Bulk Pack Size *</label>
+                <input type="text" class="form-control" id="editProdPack" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Wholesale Rate (₹) *</label>
+                <input type="number" class="form-control" id="editProdPrice" required min="1">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">MRP (₹) *</label>
+                <input type="number" class="form-control" id="editProdMrp" required min="1">
+              </div>
+              <div class="col-md-8">
+                <label class="form-label">Image URL</label>
+                <input type="url" class="form-control" id="editProdImage">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Warehouse Stock *</label>
+                <input type="number" class="form-control" id="editProdStock" required min="0">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Description / Specifications</label>
+                <textarea class="form-control" id="editProdDesc" rows="3"></textarea>
+              </div>
+              <div class="col-12 text-end pt-3 border-top">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary-green px-4 fw-bold">
+                  <i class="bi bi-check2-circle me-1"></i> Save Changes
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container"></div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- BulkBasket API & Unified JS -->
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+
+  <!-- Admin Portal Script -->
+  <script>
+    let activeAdminTab = "overview";
+    let adminProductsCache = [];
+    let adminOrdersCache = [];
+    let adminInquiriesCache = [];
+    let adminCustomersCache = [];
+
+    const VALID_NEXT_STATUSES = {
+      Pending: ["Pending", "Dispatched", "Cancelled"],
+      Dispatched: ["Dispatched", "Delivered", "Cancelled"],
+      Delivered: ["Delivered"],
+      Cancelled: ["Cancelled"],
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = getCurrentUser();
+      const guard = document.getElementById("adminAccessGuard");
+      const workspace = document.getElementById("adminWorkspaceContainer");
+
+      if (!isAdmin()) {
+        if (workspace) workspace.style.display = "none";
+        if (guard) guard.style.display = "block";
+        if (user) {
+          document.getElementById("adminGuardReason").textContent =
+            `Signed in as ${user.email} (${user.role || 'Wholesale Buyer'}). Access denied: Admin privileges required.`;
+          showToast("Access Denied", "Only administrators can access the Admin Portal.", "danger");
+        }
+        return;
+      }
+
+      refreshAdminData();
+    });
+
+    function switchAdminTab(tabName) {
+      activeAdminTab = tabName;
+      document.querySelectorAll(".admin-nav-item").forEach(item => item.classList.remove("active"));
+      const clicked = document.querySelector(`.admin-nav-item[onclick*="${tabName}"]`);
+      if (clicked) clicked.classList.add("active");
+
+      document.querySelectorAll(".admin-tab-pane").forEach(pane => { pane.style.display = "none"; });
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.style.display = "block";
+
+      refreshAdminData();
+    }
+
+    async function refreshAdminData() {
+      try {
+        const [statsRes, ordersRes, productsRes, customersRes, inquiriesRes] = await Promise.all([
+          apiRequest("/api/admin/stats"),
+          apiRequest("/api/admin/orders"),
+          apiRequest("/api/admin/products"),
+          apiRequest("/api/admin/customers"),
+          apiRequest("/api/admin/inquiries"),
+        ]);
+
+        const stats = statsRes.stats || {};
+        adminOrdersCache = ordersRes.orders || [];
+        adminProductsCache = productsRes.products || [];
+        adminCustomersCache = customersRes.customers || [];
+        adminInquiriesCache = inquiriesRes.inquiries || [];
+
+        document.getElementById("sidebarProductCount").textContent = stats.totalProducts ?? adminProductsCache.length;
+        document.getElementById("sidebarOrderCount").textContent = stats.totalOrders ?? adminOrdersCache.length;
+        const inqBadge = document.getElementById("sidebarInquiryCount");
+        if (inqBadge) inqBadge.textContent = adminInquiriesCache.filter(i => i.status === "New").length;
+
+        document.getElementById("kpiRevenue").textContent = formatCurrency(stats.totalRevenue ?? 0);
+        document.getElementById("kpiTotalOrders").textContent = stats.totalOrders ?? 0;
+        document.getElementById("kpiTotalProducts").textContent = stats.totalProducts ?? 0;
+        const buyersKpi = document.getElementById("kpiTotalBuyers");
+        if (buyersKpi) buyersKpi.textContent = stats.totalCustomers ?? adminCustomersCache.length;
+
+        renderOverviewRecentOrders(adminOrdersCache);
+        renderOrdersTable();
+        renderProductsTable(adminProductsCache);
+        renderCustomers(adminCustomersCache);
+        renderInquiriesTable(adminInquiriesCache);
+      } catch (err) {
+        showToast("Admin Load Error", err.message || "Failed to load admin data.", "danger");
+      }
+    }
+
+    function renderOverviewRecentOrders(orders) {
+      const tbody = document.getElementById("overviewRecentOrdersTbody");
+      if (!tbody) return;
+
+      const recent = orders.slice(0, 5);
+      tbody.innerHTML = recent.map(o => `
+        <tr>
+          <td><strong class="text-success">${escapeHTML(o.order_id)}</strong></td>
+          <td>
+            <div class="fw-bold">${escapeHTML(o.customer)}</div>
+            <small class="text-muted">${escapeHTML(o.email || 'Direct Buyer')}</small>
+          </td>
+          <td>${escapeHTML(o.order_date)}</td>
+          <td><span class="badge bg-light text-dark border">${o.items_count} Wholesale Units</span></td>
+          <td class="fw-bold text-success">${formatCurrency(o.total)}</td>
+          <td>${getStatusBadgeHTML(o.status)}</td>
+          <td>
+            <div class="d-flex gap-1">
+              <button class="btn btn-sm btn-outline-success" onclick="openInvoiceModal('${escapeHTML(o.order_id)}')" title="View Invoice">
+                <i class="bi bi-receipt"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-primary" onclick="switchAdminTab('orders')">
+                Manage
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderOrdersTable() {
+      const filter = document.getElementById("orderStatusFilter") ? document.getElementById("orderStatusFilter").value : "All";
+      const tbody = document.getElementById("ordersManagementTbody");
+      if (!tbody) return;
+
+      const filtered = filter === "All" ? adminOrdersCache : adminOrdersCache.filter(o => o.status === filter);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-muted">No orders found for this status.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(o => {
+        const allowed = VALID_NEXT_STATUSES[o.status] || [o.status];
+        const isTerminal = allowed.length <= 1;
+        return `
+          <tr>
+            <td><strong class="text-success">${escapeHTML(o.order_id)}</strong></td>
+            <td>
+              <div class="fw-bold text-dark">${escapeHTML(o.customer)}</div>
+              <small class="text-muted">${escapeHTML(o.phone || '')}</small>
+            </td>
+            <td>${escapeHTML(o.order_date)}</td>
+            <td><span class="badge bg-light text-dark border">${o.items_count} Sacks/Tins</span></td>
+            <td class="fw-bold text-success">${formatCurrency(o.total)}</td>
+            <td><span class="badge bg-light text-muted border">${escapeHTML(o.payment || 'UPI / Business')}</span></td>
+            <td>
+              <select class="form-select form-select-sm" ${isTerminal ? 'disabled' : ''} onchange="updateOrderStatus('${escapeHTML(o.order_id)}', this.value)">
+                ${allowed.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join("")}
+              </select>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-success" onclick="openInvoiceModal('${escapeHTML(o.order_id)}')" title="View / Print GST Invoice">
+                <i class="bi bi-receipt"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      try {
+        await apiRequest(`/api/admin/orders/${encodeURIComponent(orderId)}/status`, {
+          method: "PATCH",
+          body: { status: newStatus },
+        });
+        showToast("Status Updated", `Order ${orderId} marked as ${newStatus}`, "success");
+        await refreshAdminData();
+      } catch (err) {
+        showToast("Update Failed", err.message || "Could not update order status.", "danger");
+        await refreshAdminData();
+      }
+    }
+
+    function renderProductsTable(products) {
+      const tbody = document.getElementById("productsManagementTbody");
+      if (!tbody) return;
+
+      tbody.innerHTML = products.map(p => {
+        const stock = typeof p.stock_count === "number" ? p.stock_count : 0;
+        const stockBadge = stock <= 0
+          ? `<span class="badge bg-danger-subtle text-danger border border-danger-subtle">Out of Stock (0)</span>`
+          : stock <= 15
+          ? `<span class="badge bg-warning-subtle text-dark border border-warning-subtle">Low Stock (${stock})</span>`
+          : `<span class="badge bg-success-subtle text-success">In Stock (${stock})</span>`;
+
+        return `
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover;">
+                <div>
+                  <strong class="d-block text-dark">${escapeHTML(p.name)}</strong>
+                  <small class="text-muted">ID: #${p.id}</small>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge bg-light text-success border">${escapeHTML(p.category)}</span></td>
+            <td>${escapeHTML(p.pack_size)}</td>
+            <td class="fw-bold text-success">${formatCurrency(p.price)}</td>
+            <td><del class="text-muted">${formatCurrency(p.mrp)}</del></td>
+            <td>${stockBadge}</td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-primary" onclick="openEditProductModal(${p.id})" title="Edit / Restock Product">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="btn btn-outline-danger" onclick="deleteProduct(${p.id})" title="Delete Product">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function handleCreateProduct(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("newProdName").value.trim();
+      const category = document.getElementById("newProdCategory").value;
+      const pack_size = document.getElementById("newProdPack").value.trim();
+      const price = parseInt(document.getElementById("newProdPrice").value, 10);
+      const mrp = parseInt(document.getElementById("newProdMrp").value, 10);
+      const stock_count = Math.max(0, parseInt(document.getElementById("newProdStock").value, 10) || 0);
+      const image = document.getElementById("newProdImage").value.trim();
+      const description = document.getElementById("newProdDesc").value.trim() || `Grade-A commercial wholesale ${category} pack.`;
+
+      try {
+        await apiRequest("/api/products", {
+          method: "POST",
+          body: { name, category, pack_size, price, mrp, stock_count, image, description },
+        });
+
+        const modalEl = document.getElementById("addProductModal");
+        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+        if (modalInstance) modalInstance.hide();
+        event.target.reset();
+
+        showToast("Product Added!", `${name} is now live in the wholesale catalog.`, "success");
+        await refreshAdminData();
+      } catch (err) {
+        showToast("Create Failed", err.message || "Could not create product.", "danger");
+      }
+    }
+
+    function openEditProductModal(productId) {
+      const product = adminProductsCache.find(p => p.id === Number(productId));
+      if (!product) return;
+
+      document.getElementById("editProdId").value = product.id;
+      document.getElementById("editProdName").value = product.name;
+      document.getElementById("editProdCategory").value = product.category;
+      document.getElementById("editProdPack").value = product.pack_size;
+      document.getElementById("editProdPrice").value = product.price;
+      document.getElementById("editProdMrp").value = product.mrp;
+      document.getElementById("editProdImage").value = product.image || "";
+      document.getElementById("editProdStock").value = typeof product.stock_count === "number" ? product.stock_count : 0;
+      document.getElementById("editProdDesc").value = product.description || "";
+
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("editProductModal")).show();
+    }
+
+    async function handleUpdateProduct(event) {
+      event.preventDefault();
+      const id = Number(document.getElementById("editProdId").value);
+      const stock_count = Math.max(0, parseInt(document.getElementById("editProdStock").value, 10) || 0);
+
+      try {
+        await apiRequest(`/api/products/${id}`, {
+          method: "PUT",
+          body: {
+            name: document.getElementById("editProdName").value.trim(),
+            category: document.getElementById("editProdCategory").value,
+            pack_size: document.getElementById("editProdPack").value.trim(),
+            price: parseInt(document.getElementById("editProdPrice").value, 10),
+            mrp: parseInt(document.getElementById("editProdMrp").value, 10),
+            image: document.getElementById("editProdImage").value.trim(),
+            stock_count,
+            description: document.getElementById("editProdDesc").value.trim(),
+          },
+        });
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById("editProductModal"));
+        if (modal) modal.hide();
+
+        showToast("Product Updated", `Product #${id} details & stock (${stock_count}) saved.`, "success");
+        await refreshAdminData();
+      } catch (err) {
+        showToast("Update Failed", err.message || "Could not update product.", "danger");
+      }
+    }
+
+    async function deleteProduct(productId) {
+      if (!confirm("Are you sure you want to remove this product from the catalog?")) return;
+      try {
+        await apiRequest(`/api/products/${productId}`, { method: "DELETE" });
+        showToast("Product Removed", "Catalog updated successfully.", "info");
+        await refreshAdminData();
+      } catch (err) {
+        showToast("Delete Blocked", err.message || "Could not delete product.", "danger");
+      }
+    }
+
+    function renderCustomers(customers) {
+      const container = document.getElementById("customersDirectoryContainer");
+      if (!container) return;
+
+      container.innerHTML = customers.map(c => `
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="brand-icon rounded-circle" style="width: 48px; height: 48px; font-size: 1.2rem;">
+                <i class="bi bi-building"></i>
+              </div>
+              <div>
+                <h6 class="fw-bold mb-0 text-dark">${escapeHTML(c.business_name || c.name)}</h6>
+                <span class="badge bg-light text-success border">${escapeHTML(c.category || 'Wholesale Buyer')}</span>
+              </div>
+            </div>
+            <div class="small text-muted mb-1"><i class="bi bi-telephone me-2"></i>${escapeHTML(c.phone || 'N/A')}</div>
+            <div class="small text-muted mb-1"><i class="bi bi-envelope me-2"></i>${escapeHTML(c.email)}</div>
+            ${c.gstin ? `<div class="small text-success mb-2"><i class="bi bi-file-earmark-check me-2"></i>GSTIN: ${escapeHTML(c.gstin)}</div>` : '<div class="mb-2"></div>'}
+            <div class="d-flex justify-content-between pt-3 border-top mt-auto small">
+              <span>Orders: <strong>${c.order_count ?? 0}</strong></span>
+              <span>Total Volume: <strong class="text-success">${formatCurrency(c.total_spent ?? 0)}</strong></span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderInquiriesTable(inquiries) {
+      const tbody = document.getElementById("inquiriesManagementTbody");
+      if (!tbody) return;
+
+      if (!inquiries || inquiries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">No contact inquiries submitted yet. Submit one from Contact Us to see it here.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = inquiries.map(inq => `
+        <tr>
+          <td><strong class="text-success">#${inq.id}</strong></td>
+          <td>
+            <div class="fw-bold text-dark">${escapeHTML(inq.name)}</div>
+            <small class="text-muted">${escapeHTML(inq.email)} • ${escapeHTML(inq.phone || '')}</small>
+          </td>
+          <td><span class="badge bg-light text-dark border">${escapeHTML(inq.subject)}</span></td>
+          <td style="max-width: 280px;"><small class="text-muted">${escapeHTML(inq.message)}</small></td>
+          <td>${escapeHTML((inq.created_at || '').slice(0, 10))}</td>
+          <td>
+            <select class="form-select form-select-sm" onchange="updateInquiryStatus(${inq.id}, this.value)">
+              <option value="New" ${inq.status === 'New' ? 'selected' : ''}>New</option>
+              <option value="Responded" ${inq.status === 'Responded' ? 'selected' : ''}>Responded</option>
+              <option value="Closed" ${inq.status === 'Closed' ? 'selected' : ''}>Closed</option>
+            </select>
+          </td>
+          <td class="text-end">
+            <span class="status-badge ${inq.status === 'Responded' || inq.status === 'Closed' ? 'status-delivered' : 'status-pending'}">
+              ${escapeHTML(inq.status)}
+            </span>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function updateInquiryStatus(inquiryId, newStatus) {
+      try {
+        await apiRequest(`/api/admin/inquiries/${inquiryId}`, {
+          method: "PATCH",
+          body: { status: newStatus },
+        });
+        showToast("Inquiry Updated", `Inquiry #${inquiryId} marked as ${newStatus}.`, "success");
+        await refreshAdminData();
+      } catch (err) {
+        showToast("Update Failed", err.message || "Could not update inquiry.", "danger");
+      }
+    }
+
+    function getStatusBadgeHTML(status) {
+      switch (status) {
+        case "Delivered":
+          return `<span class="status-badge status-delivered"><i class="bi bi-check-circle me-1"></i>Delivered</span>`;
+        case "Dispatched":
+          return `<span class="status-badge status-dispatched"><i class="bi bi-truck me-1"></i>Dispatched</span>`;
+        case "Pending":
+          return `<span class="status-badge status-pending"><i class="bi bi-clock me-1"></i>Pending</span>`;
+        case "Cancelled":
+          return `<span class="status-badge status-cancelled"><i class="bi bi-x-circle me-1"></i>Cancelled</span>`;
+        default:
+          return `<span class="badge bg-secondary">${status}</span>`;
+      }
+    }
+
+    function resetDemoData() {
+      if (confirm("Reset all products, orders, users, and inquiries to original default demo data?")) {
+        localStorage.removeItem("bulk_products");
+        localStorage.removeItem("bulk_orders");
+        localStorage.removeItem("bulk_users");
+        localStorage.removeItem("bulk_inquiries");
+        showToast("Demo Data Reset", "Restored initial products, orders, and accounts.", "info");
+        setTimeout(() => window.location.reload(), 500);
+      }
+    }
+
+    function exportDataSummary() {
+      const orders = getOrders();
+      const products = getProducts();
+      const inquiries = getInquiries();
+      const summaryText = `BULKBASKET OPERATIONS SUMMARY\nGenerated: ${new Date().toLocaleString()}\nTotal Orders: ${orders.length}\nCatalog Products: ${products.length}\nContact Inquiries: ${inquiries.length}\nTotal Revenue: ${document.getElementById("kpiRevenue").textContent}`;
+
+      const blob = new Blob([summaryText], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `BulkBasket_Report_${new Date().toISOString().slice(0,10)}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Report Exported", "Report downloaded successfully.", "success");
+    }
+  </script>
+</body>
+</html>

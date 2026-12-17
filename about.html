@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Bulk Grocery Delivery System Prototype</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom BulkBasket Theme CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-notice-bar text-center">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="d-none d-md-inline"><i class="bi bi-mortarboard me-2"></i><strong>Academic Mini Project:</strong> Computer Science & Engineering (5th Semester)</span>
+      <span class="mx-auto mx-md-0"><i class="bi bi-tag-fill me-1 text-warning"></i> Wholesale Special: Use code <strong class="text-white bg-dark px-2 py-0.5 rounded">BULK10</strong> for extra 10% off</span>
+      <div class="d-none d-lg-flex gap-3">
+        <a href="tel:+919876543210" class="text-white"><i class="bi bi-telephone-fill me-1"></i> Helpline: +91 98765 43210</a>
+        <a href="admin.html" class="text-white"><i class="bi bi-shield-lock-fill me-1"></i> Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-main">
+    <div class="container">
+      <a class="navbar-brand-logo" href="index.html">
+        <div class="brand-icon">
+          <i class="bi bi-basket2-fill"></i>
+        </div>
+        <span>Bulk<span style="color: var(--secondary-green);">Basket</span></span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bulkNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="bulkNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="products.html"><i class="bi bi-grid me-1"></i> Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="orders.html"><i class="bi bi-receipt me-1"></i> My Orders</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="about.html"><i class="bi bi-info-circle me-1"></i> About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i> Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Cart Button -->
+          <a href="cart.html" class="cart-icon-btn">
+            <i class="bi bi-cart3 fs-5"></i>
+            <span class="d-none d-sm-inline">Cart</span>
+            <span class="cart-count-badge">0</span>
+          </a>
+
+          <!-- Dynamic Auth Area -->
+          <div id="navbarAuthArea" class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn btn-outline-green"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+            <a href="register.html" class="btn btn-primary-green"><i class="bi bi-person-plus-fill me-1"></i>Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- About Hero Section -->
+    <section class="py-5 bg-white border-bottom">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="section-tag">Project Overview & Mission</span>
+            <h1 class="display-5 fw-bold mb-3">
+              Revolutionizing Wholesale Sourcing with <span class="text-success">BulkBasket</span>
+            </h1>
+            <p class="lead text-muted mb-4">
+              A comprehensive Full Stack Web Development mini project prototype designed to streamline large-volume grocery procurement for commercial enterprises, institutional dining, and community co-ops.
+            </p>
+            <div class="d-flex gap-3 flex-wrap">
+              <a href="products.html" class="btn btn-primary-green px-4 py-2 fw-bold">
+                <i class="bi bi-bag-check-fill me-1"></i> Explore Product Catalog
+              </a>
+              <a href="#objectives" class="btn btn-outline-secondary px-4 py-2">
+                <i class="bi bi-arrow-down-circle me-1"></i> View Project Objectives
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=80" alt="Bulk Grocery Warehousing" class="img-fluid rounded-4 shadow-lg border">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Introduction -->
+    <section class="py-5" style="background-color: var(--bg-page);">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+              <h3 class="fw-bold mb-3">Project Introduction</h3>
+              <p class="text-muted">
+                Traditional grocery platforms focus on 500g and 1kg FMCG consumer packs designed for single meals. However, businesses such as <strong>hostel messes, college cafeterias, cloud kitchens, catering companies, and large joint families</strong> require 25kg sacks, 50kg bags, and 15L commercial edible oil tins.
+              </p>
+              <p class="text-muted">
+                <strong>BulkBasket</strong> addresses this massive gap by delivering an enterprise-ready digital interface that allows bulk buyers to browse mill-direct inventory, calculate wholesale tiered discounts, manage heavy logistics scheduling, and generate official GST invoices.
+              </p>
+              <div class="d-flex align-items-center gap-3 pt-3 border-top mt-4">
+                <div class="brand-icon rounded-circle" style="width: 48px; height: 48px; font-size: 1.2rem;">
+                  <i class="bi bi-check-all"></i>
+                </div>
+                <div>
+                  <div class="fw-bold text-dark">5th Semester Mini Project Prototype</div>
+                  <div class="text-muted small">Domain: Full Stack Web Development (Phase 1 Frontend)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm h-100">
+              <h3 class="fw-bold mb-3">The Core Challenge We Solve</h3>
+              <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                <li class="d-flex align-items-start gap-3">
+                  <div class="bg-danger-subtle text-danger p-2 rounded-3 mt-1"><i class="bi bi-x-circle-fill"></i></div>
+                  <div>
+                    <strong class="d-block text-dark">High Intermediary Markups</strong>
+                    <span class="text-muted small">Mandi brokers and regional wholesalers stack 20-35% price margins on essential staples.</span>
+                  </div>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                  <div class="bg-danger-subtle text-danger p-2 rounded-3 mt-1"><i class="bi bi-x-circle-fill"></i></div>
+                  <div>
+                    <strong class="d-block text-dark">Erratic Quality Variations</strong>
+                    <span class="text-muted small">Unbranded physical wholesale often conceals broken rice grains, high moisture, and adulterated oils.</span>
+                  </div>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                  <div class="bg-danger-subtle text-danger p-2 rounded-3 mt-1"><i class="bi bi-x-circle-fill"></i></div>
+                  <div>
+                    <strong class="d-block text-dark">Complex Transportation Logistics</strong>
+                    <span class="text-muted small">Moving 200kg to 1000kg requires hiring independent commercial trucks with manual loading risks.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Objectives Section -->
+    <section class="py-5 bg-white" id="objectives">
+      <div class="container">
+        <div class="text-center section-header">
+          <span class="section-tag">Engineering Goals</span>
+          <h2 class="section-title">Key Project Objectives</h2>
+          <p class="section-subtitle">The technical and functional benchmarks defined for Phase 1 prototype evaluation.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="p-4 bg-light rounded-4 h-100 border">
+              <div class="feature-icon-box mb-3">
+                <i class="bi bi-cart4"></i>
+              </div>
+              <h4 class="fw-bold mb-2">1. Client-Side Cart Engine</h4>
+              <p class="text-muted small mb-0">
+                Implement a persistent wholesale cart using HTML5 Web Storage API (`localStorage`), supporting item additions, quantity decrements, dynamic line item recalculation, and automatic promo code discounts.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="p-4 bg-light rounded-4 h-100 border">
+              <div class="feature-icon-box mb-3">
+                <i class="bi bi-funnel"></i>
+              </div>
+              <h4 class="fw-bold mb-2">2. Real-Time Filter & Search</h4>
+              <p class="text-muted small mb-0">
+                Develop zero-reload category filtering across Rice, Wheat, Pulses, Oils, Spices, Sugar, and Dry Fruits, accompanied by live keyword searching and multi-attribute price sorting.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="p-4 bg-light rounded-4 h-100 border">
+              <div class="feature-icon-box mb-3">
+                <i class="bi bi-speedometer2"></i>
+              </div>
+              <h4 class="fw-bold mb-2">3. Admin Management UI</h4>
+              <p class="text-muted small mb-0">
+                Provide a dedicated administrative operations portal to monitor total orders, real-time sales revenue, live order status progressions (Pending &rarr; Dispatched &rarr; Delivered), and product stock controls.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits of Bulk Grocery Shopping -->
+    <section class="py-5" style="background-color: var(--bg-muted);">
+      <div class="container">
+        <div class="text-center section-header">
+          <span class="section-tag">Value Proposition</span>
+          <h2 class="section-title">Benefits of Bulk Grocery Shopping</h2>
+          <p class="section-subtitle">Quantifiable economic and operational benefits for businesses and large communities.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm p-4 rounded-4 h-100 text-center">
+              <div class="brand-icon mx-auto mb-3" style="width: 58px; height: 58px; font-size: 1.6rem;">
+                <i class="bi bi-percent"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Up to 35% Cost Savings</h5>
+              <p class="text-muted small mb-0">By purchasing 25-50kg bags directly, packaging and branding overheads are eliminated.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm p-4 rounded-4 h-100 text-center">
+              <div class="brand-icon mx-auto mb-3" style="width: 58px; height: 58px; font-size: 1.6rem;">
+                <i class="bi bi-recycle"></i>
+              </div>
+              <h5 class="fw-bold mb-2">70% Less Plastic Packaging</h5>
+              <p class="text-muted small mb-0">Single 50kg multi-ply woven sack replaces 50 individual non-recyclable 1kg pouches.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm p-4 rounded-4 h-100 text-center">
+              <div class="brand-icon mx-auto mb-3" style="width: 58px; height: 58px; font-size: 1.6rem;">
+                <i class="bi bi-calendar2-check"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Inventory Predictability</h5>
+              <p class="text-muted small mb-0">Scheduled monthly or fortnightly replenishment prevents mid-week kitchen stockouts.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm p-4 rounded-4 h-100 text-center">
+              <div class="brand-icon mx-auto mb-3" style="width: 58px; height: 58px; font-size: 1.6rem;">
+                <i class="bi bi-shield-lock"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Batch Quality Consistency</h5>
+              <p class="text-muted small mb-0">Single origin crop lots ensure uniform cooking duration and taste in bulk gravies & rotis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Architecture Box -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="p-4 p-md-5 rounded-4 border bg-light">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="badge bg-success-subtle text-success border border-success px-3 py-1 mb-2">Architecture Stack</span>
+              <h3 class="fw-bold mb-2">Frontend Technology Implementation</h3>
+              <p class="text-muted mb-3">
+                This Phase 1 prototype is engineered strictly with client-side standards to guarantee zero dependencies, fast loading speed, and offline testing resilience for project examiners.
+              </p>
+              <div class="row g-2">
+                <div class="col-sm-6">
+                  <div class="p-2 bg-white rounded border small"><strong class="text-success">&bull; Markup:</strong> HTML5 Semantic Standards</div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="p-2 bg-white rounded border small"><strong class="text-success">&bull; Styling:</strong> CSS3 + Bootstrap 5.3 Responsive Grid</div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="p-2 bg-white rounded border small"><strong class="text-success">&bull; Logic:</strong> Vanilla JavaScript (ES6+ Modules & DOM)</div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="p-2 bg-white rounded border small"><strong class="text-success">&bull; Persistence:</strong> HTML5 Web Storage (`localStorage`)</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 text-center">
+              <div class="p-4 bg-white rounded-4 border shadow-sm">
+                <i class="bi bi-mortarboard-fill text-success display-4 mb-2 d-block"></i>
+                <h5 class="fw-bold mb-1">Academic Mini Project</h5>
+                <p class="text-muted small mb-3">5th Semester Computer Science Engineering</p>
+                <a href="contact.html" class="btn btn-outline-green btn-sm w-100">Contact Student Team</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Universal Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="navbar-brand-logo mb-3" style="color: #ffffff;">
+            <div class="brand-icon">
+              <i class="bi bi-basket2-fill"></i>
+            </div>
+            <span>Bulk<span style="color: var(--secondary-green);">Basket</span></span>
+          </div>
+          <p class="small text-muted mb-3">
+            BulkBasket is an advanced bulk grocery delivery prototype developed for the 5th-Semester Computer Science Engineering Mini Project examination.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-light fs-5"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="cart.html">Wholesale Cart</a></li>
+            <li><a href="about.html">About Project</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-title">Bulk Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=Rice">Rice Sacks (25-50kg)</a></li>
+            <li><a href="products.html?category=Wheat">Wheat & Atta (50kg)</a></li>
+            <li><a href="products.html?category=Pulses">Pulses & Dals (25kg)</a></li>
+            <li><a href="products.html?category=Oils">Cooking Oils (15L Tins)</a></li>
+            <li><a href="products.html?category=Spices">Spices & Chillies (5-10kg)</a></li>
+            <li><a href="products.html?category=Sugar">Refined Sugar & Jaggery</a></li>
+            <li><a href="products.html?category=Dry Fruits">Almonds & Cashews</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title">Contact & Hub</h4>
+          <p class="small text-muted mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i> Central Grain Terminal, Wholesale Market Road, Bengaluru - 560001</p>
+          <p class="small text-muted mb-2"><i class="bi bi-envelope-fill text-success me-2"></i> support@bulkbasket.org</p>
+          <p class="small text-muted mb-3"><i class="bi bi-telephone-fill text-success me-2"></i> +91 98765 43210 (Mon-Sat, 8am-8pm)</p>
+          <div class="p-2 rounded bg-dark border border-secondary text-center small text-light">
+            <i class="bi bi-code-slash text-warning me-1"></i> Phase 1 Mini Project Prototype
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-0 text-muted small">&copy; 2026 BulkBasket Delivery System. All rights reserved.</p>
+        <div class="d-flex gap-3 small text-muted mt-2 mt-md-0">
+          <a href="#" class="text-muted">Privacy Policy</a>
+          <span>•</span>
+          <a href="#" class="text-muted">Terms of Wholesale Service</a>
+          <span>•</span>
+          <a href="admin.html" class="text-muted">Admin Access</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- BulkBasket API & Unified JS -->
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

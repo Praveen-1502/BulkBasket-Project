@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | BulkBasket Wholesale Portal</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom BulkBasket Theme CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <!-- Top Announcement Bar -->
+  <div class="top-notice-bar text-center">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span><i class="bi bi-shield-check me-1"></i> Authorized Wholesale & Institutional Buyer Login</span>
+      <a href="index.html" class="text-white"><i class="bi bi-arrow-left me-1"></i> Back to Store</a>
+    </div>
+  </div>
+
+  <!-- Minimal Brand Header -->
+  <header class="py-3 bg-white border-bottom shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="navbar-brand-logo" href="index.html">
+        <div class="brand-icon">
+          <i class="bi bi-basket2-fill"></i>
+        </div>
+        <span>Bulk<span style="color: var(--secondary-green);">Basket</span></span>
+      </a>
+      <span class="text-muted small">Need an account? <a href="register.html" class="fw-bold text-success">Register here</a></span>
+    </div>
+  </header>
+
+  <main class="flex-grow-1 d-flex align-items-center py-5">
+    <div class="container">
+      <div class="auth-card">
+        <div class="text-center mb-4">
+          <div class="brand-icon mx-auto mb-2" style="width: 52px; height: 52px; font-size: 1.5rem;">
+            <i class="bi bi-person-lock"></i>
+          </div>
+          <h2 class="fw-bold mb-1">Welcome Back</h2>
+          <p class="text-muted small">Sign in to access your wholesale rates, GST invoices, and bulk cart.</p>
+        </div>
+
+        <!-- Quick Demo Credentials Box for Evaluation -->
+        <div class="alert alert-success border-success-subtle p-3 mb-4 rounded-3">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-lightning-charge-fill text-warning"></i>
+            <span class="fw-bold small text-success">Quick Demo Logins (Click to autofill):</span>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-sm btn-outline-success bg-white" onclick="autofillLogin('mess@apexhostel.com', 'buyer123', 'Apex Hostel Mess', 'Wholesale Buyer')">
+              <i class="bi bi-building me-1"></i> Buyer Login
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-primary bg-white" onclick="autofillLogin('admin@bulkbasket.com', 'admin123', 'System Administrator', 'Admin')">
+              <i class="bi bi-shield-lock me-1"></i> Management Login
+            </button>
+          </div>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)" novalidate>
+          <!-- Email field -->
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Wholesale / Work Email Address</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+              <input type="email" class="form-control" id="loginEmail" placeholder="name@business.com" required>
+            </div>
+            <div class="invalid-feedback" id="emailError">Please enter a valid email address.</div>
+          </div>
+
+          <!-- Password field -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <label for="loginPassword" class="form-label mb-0">Password</label>
+              <a href="#" class="small text-muted" onclick="event.preventDefault(); openResetPasswordModal();">Forgot password?</a>
+            </div>
+            <div class="input-group mt-1">
+              <span class="input-group-text bg-light text-muted"><i class="bi bi-key"></i></span>
+              <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required minlength="6">
+              <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('loginPassword', this)">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback" id="passwordError">Password must be at least 6 characters long.</div>
+          </div>
+
+          <!-- Remember me & terms -->
+          <div class="mb-4 form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe" checked>
+            <label class="form-check-label small text-muted" for="rememberMe">Remember my wholesale credentials on this device</label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary-green w-100 py-2 fw-bold fs-6">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to BulkBasket
+          </button>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top">
+          <p class="text-muted small mb-0">
+            Don't have a bulk account yet? 
+            <a href="register.html" class="fw-bold text-success">Register as a Wholesale Partner &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Universal Mini Footer -->
+  <footer class="py-3 bg-white border-top text-center text-muted small">
+    <div class="container">
+      &copy; 2026 BulkBasket Wholesale Delivery System • 5th Semester CSE Mini Project Prototype
+    </div>
+  </footer>
+
+  <!-- Reset Password Modal -->
+  <div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-light border-bottom">
+          <h5 class="modal-title fw-bold text-dark"><i class="bi bi-key text-success me-2"></i> Reset Account Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form onsubmit="handlePasswordReset(event)">
+            <div class="mb-3">
+              <label class="form-label">Registered Email Address *</label>
+              <input type="email" class="form-control" id="resetEmail" required placeholder="e.g. mess@apexhostel.com">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">New Password (min 6 chars) *</label>
+              <input type="password" class="form-control" id="resetNewPassword" required minlength="6" placeholder="Enter new password">
+            </div>
+            <button type="submit" class="btn btn-primary-green w-100 fw-bold">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container"></div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- BulkBasket API & Unified JS -->
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+
+  <!-- Login Page Logic -->
+  <script>
+    function autofillLogin(email, password, name, role) {
+      document.getElementById("loginEmail").value = email;
+      document.getElementById("loginPassword").value = password;
+      document.getElementById("loginEmail").classList.remove("is-invalid");
+      document.getElementById("loginPassword").classList.remove("is-invalid");
+      showToast("Autofilled Credentials", `Ready to log in as ${role}`, "info");
+    }
+
+    function openResetPasswordModal() {
+      const currentEmail = document.getElementById("loginEmail").value.trim();
+      if (currentEmail) document.getElementById("resetEmail").value = currentEmail;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("resetPasswordModal")).show();
+    }
+
+    function handlePasswordReset(event) {
+      event.preventDefault();
+      const email = document.getElementById("resetEmail").value.trim().toLowerCase();
+      const newPass = document.getElementById("resetNewPassword").value;
+      const users = getUsers();
+      const userIdx = users.findIndex(u => u.email.toLowerCase() === email);
+
+      if (userIdx === -1) {
+        showToast("Account Not Found", "No wholesale account is registered with that email.", "danger");
+        return;
+      }
+
+      users[userIdx].password = newPass;
+      saveUsers(users);
+      const modal = bootstrap.Modal.getInstance(document.getElementById("resetPasswordModal"));
+      if (modal) modal.hide();
+      event.target.reset();
+      showToast("Password Updated", "You can now sign in with your new password.", "success");
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector("i");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("bi-eye");
+        icon.classList.add("bi-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.remove("bi-eye-slash");
+        icon.classList.add("bi-eye");
+      }
+    }
+
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+
+      const emailInput = document.getElementById("loginEmail");
+      const passInput = document.getElementById("loginPassword");
+      const email = emailInput.value.trim();
+      const pass = passInput.value;
+
+      let isValid = true;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        emailInput.classList.add("is-invalid");
+        isValid = false;
+      } else {
+        emailInput.classList.remove("is-invalid");
+      }
+
+      if (pass.length < 6) {
+        passInput.classList.add("is-invalid");
+        isValid = false;
+      } else {
+        passInput.classList.remove("is-invalid");
+      }
+
+      if (!isValid) return;
+
+      // Authenticate against backend /api/auth/login
+      const rememberMe = document.getElementById("rememberMe")?.checked !== false;
+      try {
+        const data = await apiRequest("/api/auth/login", {
+          method: "POST",
+          skipAuthRedirect: true,
+          body: { email, password: pass, rememberMe },
+        });
+
+        emailInput.classList.add("is-valid");
+        passInput.classList.add("is-valid");
+        setAuthSession(data.token, data.user);
+
+        showToast("Login Successful!", `Welcome back, ${data.user.name}!`, "success");
+
+        const params = new URLSearchParams(window.location.search);
+        const redirectParam = params.get("redirect");
+
+        setTimeout(() => {
+          if (redirectParam && (redirectParam !== "admin.html" || data.user.role === "Admin")) {
+            window.location.href = redirectParam;
+          } else if (data.user.role === "Admin") {
+            window.location.href = "admin.html";
+          } else {
+            window.location.href = "products.html";
+          }
+        }, 700);
+      } catch (err) {
+        passInput.classList.add("is-invalid");
+        showToast("Login Failed", err.message || "Invalid email or password.", "danger");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+*.db-shm
+*.db-wal
+*.log
+
+.DS_Store
+Thumbs.db
+
+# Local database files
+bulkbasket.db
+bulkbasket.db.bak
+
+# Project backup archive
+BulkBasket.zip

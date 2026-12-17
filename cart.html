@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wholesale Shopping Cart | BulkBasket</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom BulkBasket Theme CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-notice-bar text-center">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="d-none d-md-inline"><i class="bi bi-truck me-2"></i><strong>Free Heavy Bulk Delivery</strong> on all orders above ₹2,000</span>
+      <span class="mx-auto mx-md-0"><i class="bi bi-tag-fill me-1 text-warning"></i> Wholesale Special: Use code <strong class="text-white bg-dark px-2 py-0.5 rounded">BULK10</strong> for extra 10% off</span>
+      <div class="d-none d-lg-flex gap-3">
+        <a href="tel:+919876543210" class="text-white"><i class="bi bi-telephone-fill me-1"></i> Helpline: +91 98765 43210</a>
+        <a href="admin.html" class="text-white"><i class="bi bi-shield-lock-fill me-1"></i> Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-main">
+    <div class="container">
+      <a class="navbar-brand-logo" href="index.html">
+        <div class="brand-icon">
+          <i class="bi bi-basket2-fill"></i>
+        </div>
+        <span>Bulk<span style="color: var(--secondary-green);">Basket</span></span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bulkNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="bulkNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="products.html"><i class="bi bi-grid me-1"></i> Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="orders.html"><i class="bi bi-receipt me-1"></i> My Orders</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html"><i class="bi bi-info-circle me-1"></i> About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i> Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Cart Button Active -->
+          <a href="cart.html" class="cart-icon-btn active border-success text-success bg-white">
+            <i class="bi bi-cart-check-fill fs-5"></i>
+            <span class="d-none d-sm-inline">Cart</span>
+            <span class="cart-count-badge">0</span>
+          </a>
+
+          <!-- Dynamic Auth Area -->
+          <div id="navbarAuthArea" class="d-flex align-items-center gap-2">
+            <a href="login.html" class="btn btn-outline-green"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+            <a href="register.html" class="btn btn-primary-green"><i class="bi bi-person-plus-fill me-1"></i>Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-4">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Shopping Cart</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+          <h1 class="h2 fw-bold mb-1">Your Wholesale Order Cart</h1>
+          <p class="text-muted mb-0">Review bulk quantities, apply wholesale voucher codes, and proceed to checkout.</p>
+        </div>
+        <div>
+          <button class="btn btn-outline-danger btn-sm" id="clearCartBtn" onclick="confirmClearCart()">
+            <i class="bi bi-trash3 me-1"></i> Clear Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Cart Layout -->
+      <div class="row g-4" id="cartContentWrapper">
+        <!-- Cart Items Table (Left Column) -->
+        <div class="col-lg-8">
+          <div class="cart-table-card">
+            <div class="table-responsive">
+              <table class="table cart-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Wholesale Rate</th>
+                    <th style="min-width: 140px;">Quantity</th>
+                    <th>Subtotal</th>
+                    <th class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cartTableBody">
+                  <!-- Rendered via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <a href="products.html" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left me-1"></i> Continue Shopping
+            </a>
+            <span class="text-muted small">
+              <i class="bi bi-truck text-success me-1"></i> Orders over ₹2,000 qualify for <strong>FREE Delivery</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Order Summary & Checkout (Right Column) -->
+        <div class="col-lg-4">
+          <div class="cart-order-summary">
+            <h4 class="fw-bold mb-3">Order Summary</h4>
+
+            <!-- Promo Code Input -->
+            <div class="mb-4">
+              <label class="form-label small text-muted">Have a Wholesale Promo Code?</label>
+              <div class="input-group">
+                <input type="text" id="couponCodeInput" class="form-control text-uppercase" placeholder="e.g. BULK10">
+                <button class="btn btn-primary-green" type="button" onclick="handleApplyCoupon()">Apply</button>
+              </div>
+              <small class="text-muted d-block mt-1">Try coupon <strong class="text-success cursor-pointer" onclick="useSampleCoupon('BULK10')">BULK10</strong> (10% off)</small>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="summary-row">
+              <span>Items Total (Gross)</span>
+              <span id="summaryGrossTotal">₹0</span>
+            </div>
+
+            <div class="summary-row discount-row" id="summaryTierDiscountRow" style="display: none;">
+              <span>Bulk Volume Tier Savings</span>
+              <span id="summaryTierDiscountAmount">-₹0</span>
+            </div>
+
+            <div class="summary-row discount-row" id="summaryDiscountRow" style="display: none;">
+              <span>Promo Coupon Discount</span>
+              <span id="summaryDiscountAmount">-₹0</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Estimated GST (5%)</span>
+              <span id="summaryGstAmount">₹0</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Heavy Logistics Delivery</span>
+              <span id="summaryShippingFee" class="text-success fw-bold">FREE</span>
+            </div>
+
+            <div class="summary-row total-row">
+              <span>Grand Total</span>
+              <span id="summaryGrandTotal" class="text-success">₹0</span>
+            </div>
+
+            <div class="mt-4">
+              <button class="btn btn-primary-green w-100 py-3 fw-bold fs-6" id="btnProceedCheckout" onclick="openCheckoutModal()">
+                <i class="bi bi-shield-check me-2"></i> Proceed to Checkout
+              </button>
+            </div>
+
+            <div class="mt-3 text-center">
+              <small class="text-muted"><i class="bi bi-lock-fill me-1"></i> Safe & Secure Wholesale Checkout</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="emptyCartView" class="text-center py-5 bg-white rounded-4 border p-5 my-4" style="display: none;">
+        <div class="brand-icon mx-auto mb-3" style="width: 70px; height: 70px; font-size: 2rem;">
+          <i class="bi bi-cart-x"></i>
+        </div>
+        <h3 class="fw-bold text-dark mb-2">Your Wholesale Cart is Currently Empty</h3>
+        <p class="text-muted max-w-500 mx-auto mb-4">
+          Explore our wholesale catalog of bulk food grains, cooking oils, pulses, and spices sourced directly from mills.
+        </p>
+        <a href="products.html" class="btn btn-primary-green btn-lg px-4 py-2 fw-bold">
+          <i class="bi bi-bag-plus-fill me-2"></i> Browse Wholesale Products
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Checkout Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-light border-bottom">
+          <h5 class="modal-title fw-bold text-dark">
+            <i class="bi bi-truck-flatbed text-success me-2"></i> Complete Wholesale Checkout
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="checkoutForm" onsubmit="processOrderPlacement(event)">
+            <!-- Step 1: Customer & Business Info -->
+            <h6 class="fw-bold text-success text-uppercase small letter-spacing-1 mb-3">1. Delivery & Buyer Details</h6>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label">Full Name / Contact Person *</label>
+                <input type="text" class="form-control" id="checkoutName" required placeholder="e.g. Ramesh Kumar">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Mobile Number (For Delivery Driver) *</label>
+                <input type="tel" class="form-control" id="checkoutPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Organization / Business Name (Optional)</label>
+                <input type="text" class="form-control" id="checkoutBusiness" placeholder="e.g. Apex Hostel Mess / Royal Caterers">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">GSTIN for Input Tax Credit (Optional)</label>
+                <input type="text" class="form-control text-uppercase" id="checkoutGst" placeholder="29XXXXX1234X1ZX">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Full Delivery Address (Floor, Kitchen or Godown) *</label>
+                <textarea class="form-control" id="checkoutAddress" rows="2" required placeholder="Plot #, Street, Commercial Landmark, Pincode"></textarea>
+              </div>
+            </div>
+
+            <!-- Step 2: Delivery Slot -->
+            <h6 class="fw-bold text-success text-uppercase small letter-spacing-1 mb-3">2. Bulk Logistics Schedule</h6>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label">Preferred Delivery Date *</label>
+                <input type="date" class="form-control" id="checkoutDate" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Time Window *</label>
+                <select class="form-select" id="checkoutSlot" required>
+                  <option value="Morning">Early Morning (6:00 AM - 10:00 AM) - Best for Kitchens</option>
+                  <option value="Afternoon" selected>Standard Hours (11:00 AM - 4:00 PM)</option>
+                  <option value="Evening">Evening Dispatch (5:00 PM - 9:00 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Step 3: Payment Method -->
+            <h6 class="fw-bold text-success text-uppercase small letter-spacing-1 mb-3">3. Payment Method</h6>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="form-check p-3 border rounded-3 h-100">
+                  <input class="form-check-input" type="radio" name="paymentOption" id="payUPI" value="UPI" checked>
+                  <label class="form-check-label fw-bold d-block" for="payUPI">
+                    <i class="bi bi-qr-code text-primary me-1"></i> UPI / QR Code
+                  </label>
+                  <small class="text-muted">Instant payment via PhonePe, GPay, Paytm</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check p-3 border rounded-3 h-100">
+                  <input class="form-check-input" type="radio" name="paymentOption" id="payCOD" value="Cash on Delivery">
+                  <label class="form-check-label fw-bold d-block" for="payCOD">
+                    <i class="bi bi-cash-stack text-success me-1"></i> Cash on Delivery
+                  </label>
+                  <small class="text-muted">Pay after inspecting sacks at doorstep</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check p-3 border rounded-3 h-100">
+                  <input class="form-check-input" type="radio" name="paymentOption" id="payBank" value="Net Banking / Credit">
+                  <label class="form-check-label fw-bold d-block" for="payBank">
+                    <i class="bi bi-bank text-warning me-1"></i> Net Banking / RTGS
+                  </label>
+                  <small class="text-muted">Business accounts & commercial credit</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+              <div>
+                <span class="text-muted small">Payable Amount:</span>
+                <div class="h4 fw-bold text-success mb-0" id="modalPayableAmount">₹0</div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary-green px-4 fw-bold">
+                  <i class="bi bi-check2-circle me-1"></i> Confirm & Place Order
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Receipt Modal -->
+  <div class="modal fade" id="orderSuccessModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg text-center p-4 rounded-4">
+        <div class="modal-body">
+          <div class="text-success mb-3">
+            <i class="bi bi-check-circle-fill display-3"></i>
+          </div>
+          <h3 class="fw-bold text-dark mb-1">Bulk Order Placed Successfully!</h3>
+          <p class="text-muted mb-3">Your order has been forwarded to our wholesale fulfillment center.</p>
+
+          <div class="bg-light p-3 rounded-3 text-start mb-3 border">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted small">Order Reference:</span>
+              <strong id="receiptOrderId" class="text-dark">BB-2026-0000</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted small">Estimated Delivery:</span>
+              <strong id="receiptDeliveryDate" class="text-dark">Tomorrow, 11:00 AM</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted small">Payment Method:</span>
+              <span id="receiptPaymentMethod" class="badge bg-success">UPI / QR</span>
+            </div>
+            <div class="d-flex justify-content-between border-top pt-2">
+              <strong class="text-dark">Total Amount:</strong>
+              <strong id="receiptTotalAmount" class="text-success">₹0</strong>
+            </div>
+          </div>
+
+          <div class="alert alert-info py-2 small mb-4">
+            <i class="bi bi-info-circle me-1"></i> Track delivery milestones anytime on <a href="orders.html" class="fw-bold text-primary">My Orders</a>!
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-secondary w-50" onclick="openLastPlacedInvoice()">
+              <i class="bi bi-receipt me-1"></i> GST Invoice
+            </button>
+            <a href="orders.html" id="trackPlacedOrderLink" class="btn btn-primary-green w-50">
+              <i class="bi bi-truck me-1"></i> Track Order
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="navbar-brand-logo mb-3" style="color: #ffffff;">
+            <div class="brand-icon">
+              <i class="bi bi-basket2-fill"></i>
+            </div>
+            <span>Bulk<span style="color: var(--secondary-green);">Basket</span></span>
+          </div>
+          <p class="small text-muted mb-3">
+            BulkBasket is an advanced bulk grocery delivery prototype developed for the 5th-Semester Computer Science Engineering Mini Project examination.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-light fs-5"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light fs-5"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="cart.html">Wholesale Cart</a></li>
+            <li><a href="about.html">About Project</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-title">Bulk Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=Rice">Rice Sacks (25-50kg)</a></li>
+            <li><a href="products.html?category=Wheat">Wheat & Atta (50kg)</a></li>
+            <li><a href="products.html?category=Pulses">Pulses & Dals (25kg)</a></li>
+            <li><a href="products.html?category=Oils">Cooking Oils (15L Tins)</a></li>
+            <li><a href="products.html?category=Spices">Spices & Chillies (5-10kg)</a></li>
+            <li><a href="products.html?category=Sugar">Refined Sugar & Jaggery</a></li>
+            <li><a href="products.html?category=Dry Fruits">Almonds & Cashews</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-title">Contact & Hub</h4>
+          <p class="small text-muted mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i> Central Grain Terminal, Wholesale Market Road, Bengaluru - 560001</p>
+          <p class="small text-muted mb-2"><i class="bi bi-envelope-fill text-success me-2"></i> support@bulkbasket.org</p>
+          <p class="small text-muted mb-3"><i class="bi bi-telephone-fill text-success me-2"></i> +91 98765 43210 (Mon-Sat, 8am-8pm)</p>
+          <div class="p-2 rounded bg-dark border border-secondary text-center small text-light">
+            <i class="bi bi-code-slash text-warning me-1"></i> Phase 1 Mini Project Prototype
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-0 text-muted small">&copy; 2026 BulkBasket Delivery System. All rights reserved.</p>
+        <div class="d-flex gap-3 small text-muted mt-2 mt-md-0">
+          <a href="#" class="text-muted">Privacy Policy</a>
+          <span>•</span>
+          <a href="#" class="text-muted">Terms of Wholesale Service</a>
+          <span>•</span>
+          <a href="admin.html" class="text-muted">Admin Access</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- BulkBasket Unified JS -->
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+
+  <!-- Cart Page Script -->
+  <script>
+    let appliedCoupon = null; // 'BULK10' gives 10%, 'BULK500' gives 500 flat
+    let checkoutModalInstance = null;
+    let successModalInstance = null;
+    let lastPlacedOrder = null;
+    let currentCartData = { items: [], summary: { subtotal: 0, tierDiscount: 0, gstAmount: 0, shippingFee: 0, grandTotal: 0 } };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!isLoggedIn()) {
+        showToast("Sign In Required", "Please log in to view your wholesale cart.", "info");
+        setTimeout(() => {
+          window.location.href = "login.html?redirect=cart.html";
+        }, 500);
+        return;
+      }
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateInput = document.getElementById("checkoutDate");
+      if (dateInput) {
+        dateInput.value = tomorrow.toISOString().split("T")[0];
+        dateInput.min = tomorrow.toISOString().split("T")[0];
+      }
+
+      const user = getCurrentUser();
+      if (user) {
+        if (document.getElementById("checkoutName")) document.getElementById("checkoutName").value = user.name || "";
+        if (document.getElementById("checkoutPhone")) document.getElementById("checkoutPhone").value = user.phone || "";
+        if (document.getElementById("checkoutBusiness")) document.getElementById("checkoutBusiness").value = user.businessName || "";
+        if (document.getElementById("checkoutGst")) document.getElementById("checkoutGst").value = user.gstin || "";
+      }
+
+      renderCartPage();
+    });
+
+    function computeDisplayTotals(summary) {
+      const subtotal = summary.subtotal || 0;
+      const tierDiscount = summary.tierDiscount || 0;
+      const afterTier = Math.max(0, subtotal - tierDiscount);
+
+      let couponDiscount = 0;
+      if (appliedCoupon === "BULK10") {
+        couponDiscount = Math.round(afterTier * 0.10);
+      } else if (appliedCoupon === "BULK500") {
+        couponDiscount = Math.min(500, afterTier);
+      }
+
+      if (!appliedCoupon) {
+        return {
+          grossTotal: subtotal,
+          tierDiscount,
+          couponDiscount: 0,
+          gstAmount: summary.gstAmount || 0,
+          shippingFee: summary.shippingFee || 0,
+          grandTotal: summary.grandTotal || 0,
+        };
+      }
+
+      const taxableAmount = Math.max(0, afterTier - couponDiscount);
+      const gstAmount = Math.round(taxableAmount * 0.05);
+      const shippingFee = summary.shippingFee || 0;
+      const grandTotal = Math.max(0, taxableAmount + gstAmount + shippingFee);
+      return { grossTotal: subtotal, tierDiscount, couponDiscount, gstAmount, shippingFee, grandTotal };
+    }
+
+    async function renderCartPage() {
+      const contentWrapper = document.getElementById("cartContentWrapper");
+      const emptyView = document.getElementById("emptyCartView");
+      const tbody = document.getElementById("cartTableBody");
+      const clearBtn = document.getElementById("clearCartBtn");
+
+      try {
+        currentCartData = await apiRequest("/api/cart");
+      } catch (err) {
+        showToast("Cart Error", err.message || "Could not load cart.", "danger");
+        return;
+      }
+
+      const cart = currentCartData.items || [];
+      const totalUnits = currentCartData.summary?.totalUnits ?? 0;
+      document.querySelectorAll(".cart-count-badge").forEach((b) => { b.textContent = String(totalUnits); });
+
+      if (cart.length === 0) {
+        if (contentWrapper) contentWrapper.style.display = "none";
+        if (emptyView) emptyView.style.display = "block";
+        if (clearBtn) clearBtn.style.display = "none";
+        return;
+      }
+
+      if (contentWrapper) contentWrapper.style.display = "flex";
+      if (emptyView) emptyView.style.display = "none";
+      if (clearBtn) clearBtn.style.display = "inline-block";
+
+      tbody.innerHTML = cart.map(item => `
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-3">
+              <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" class="cart-product-thumb" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=120&q=80'">
+              <div>
+                <h6 class="fw-bold mb-1 text-dark">${escapeHTML(item.name)}</h6>
+                <div class="d-flex flex-wrap gap-1 align-items-center">
+                  <span class="badge bg-light text-success border"><i class="bi bi-box-seam me-1"></i>${escapeHTML(item.pack_size)}</span>
+                  ${item.discount_percent > 0 ? `<span class="tier-pill">${item.discount_percent}% Volume Discount</span>` : ''}
+                </div>
+                <small class="text-muted d-block mt-1">Available stock: ${item.stock_count} packs</small>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="fw-bold">${formatCurrency(item.price)}</span>
+            <del class="text-muted d-block small">${formatCurrency(item.mrp || item.price * 1.2)}</del>
+          </td>
+          <td>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeCartQty(${item.product_id}, ${item.quantity - 1})"><i class="bi bi-dash"></i></button>
+              <input type="text" class="qty-input" value="${item.quantity}" onchange="changeCartQty(${item.product_id}, this.value)">
+              <button type="button" class="qty-btn" onclick="changeCartQty(${item.product_id}, ${item.quantity + 1})"><i class="bi bi-plus"></i></button>
+            </div>
+          </td>
+          <td>
+            <span class="fw-bold text-success fs-6">${formatCurrency(item.line_subtotal)}</span>
+          </td>
+          <td class="text-end">
+            <button class="btn btn-outline-danger btn-sm" onclick="removeCartItem(${item.product_id})" title="Remove item">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      const totals = computeDisplayTotals(currentCartData.summary || {});
+
+      document.getElementById("summaryGrossTotal").textContent = formatCurrency(totals.grossTotal);
+
+      const tierRow = document.getElementById("summaryTierDiscountRow");
+      if (totals.tierDiscount > 0) {
+        tierRow.style.display = "flex";
+        document.getElementById("summaryTierDiscountAmount").textContent = "-" + formatCurrency(totals.tierDiscount);
+      } else {
+        tierRow.style.display = "none";
+      }
+
+      const discountRow = document.getElementById("summaryDiscountRow");
+      if (totals.couponDiscount > 0) {
+        discountRow.style.display = "flex";
+        document.getElementById("summaryDiscountAmount").textContent = "-" + formatCurrency(totals.couponDiscount);
+      } else {
+        discountRow.style.display = "none";
+      }
+
+      document.getElementById("summaryGstAmount").textContent = formatCurrency(totals.gstAmount);
+
+      const shippingEl = document.getElementById("summaryShippingFee");
+      if (totals.shippingFee === 0) {
+        shippingEl.innerHTML = `<span class="badge bg-success-subtle text-success border border-success">FREE</span>`;
+      } else {
+        shippingEl.textContent = formatCurrency(totals.shippingFee);
+      }
+
+      document.getElementById("summaryGrandTotal").textContent = formatCurrency(totals.grandTotal);
+      const modalPayable = document.getElementById("modalPayableAmount");
+      if (modalPayable) modalPayable.textContent = formatCurrency(totals.grandTotal);
+    }
+
+    async function changeCartQty(productId, rawQty) {
+      const nextQty = parseInt(rawQty, 10);
+      if (isNaN(nextQty) || nextQty < 0) {
+        renderCartPage();
+        return;
+      }
+      try {
+        await apiRequest(`/api/cart/${productId}`, {
+          method: "PUT",
+          body: { quantity: nextQty },
+        });
+        await renderCartPage();
+      } catch (err) {
+        showToast("Quantity Error", err.message || "Could not update quantity.", "danger");
+        await renderCartPage();
+      }
+    }
+
+    async function removeCartItem(productId) {
+      try {
+        await apiRequest(`/api/cart/${productId}`, { method: "DELETE" });
+        showToast("Item Removed", "Product removed from your cart.", "info");
+        await renderCartPage();
+      } catch (err) {
+        showToast("Error", err.message || "Could not remove item.", "danger");
+      }
+    }
+
+    function useSampleCoupon(code) {
+      const input = document.getElementById("couponCodeInput");
+      if (input) {
+        input.value = code;
+        handleApplyCoupon();
+      }
+    }
+
+    function handleApplyCoupon() {
+      const code = document.getElementById("couponCodeInput").value.trim().toUpperCase();
+      if (!code) {
+        showToast("Enter Code", "Please enter a valid coupon code.", "info");
+        return;
+      }
+
+      if (code === "BULK10") {
+        appliedCoupon = "BULK10";
+        showToast("Coupon Applied!", "10% Wholesale discount applied to your order.", "success");
+        renderCartPage();
+      } else if (code === "BULK500") {
+        appliedCoupon = "BULK500";
+        showToast("Coupon Applied!", "₹500 flat discount applied to your order.", "success");
+        renderCartPage();
+      } else {
+        showToast("Invalid Coupon", "Coupon code not recognized. Try 'BULK10' or 'BULK500'.", "danger");
+      }
+    }
+
+    async function confirmClearCart() {
+      if (!confirm("Are you sure you want to remove all wholesale items from your cart?")) return;
+      try {
+        await apiRequest("/api/cart", { method: "DELETE" });
+        showToast("Cart Cleared", "All items have been removed from your wholesale cart.", "info");
+        await renderCartPage();
+      } catch (err) {
+        showToast("Error", err.message || "Could not clear cart.", "danger");
+      }
+    }
+
+    function openCheckoutModal() {
+      if (!currentCartData.items || currentCartData.items.length === 0) {
+        showToast("Cart Empty", "Please add items to your cart before proceeding.", "info");
+        return;
+      }
+      checkoutModalInstance = new bootstrap.Modal(document.getElementById("checkoutModal"));
+      checkoutModalInstance.show();
+    }
+
+    function openLastPlacedInvoice() {
+      if (lastPlacedOrder) {
+        if (successModalInstance) successModalInstance.hide();
+        openInvoiceModal(lastPlacedOrder);
+      }
+    }
+
+    async function processOrderPlacement(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("checkoutName").value.trim();
+      const phone = document.getElementById("checkoutPhone").value.trim();
+      const business = document.getElementById("checkoutBusiness").value.trim();
+      const gstin = document.getElementById("checkoutGst").value.trim().toUpperCase();
+      const address = document.getElementById("checkoutAddress").value.trim();
+      const deliveryDate = document.getElementById("checkoutDate").value;
+      const deliverySlot = document.getElementById("checkoutSlot").value;
+      const paymentMethod = document.querySelector('input[name="paymentOption"]:checked').value;
+
+      try {
+        const res = await apiRequest("/api/orders", {
+          method: "POST",
+          body: {
+            customer: business ? `${business} (${name})` : name,
+            phone,
+            gstin,
+            address,
+            slot: `${deliveryDate} (${deliverySlot})`,
+            payment: paymentMethod,
+            couponCode: appliedCoupon || undefined,
+          },
+        });
+
+        const order = res.order;
+        lastPlacedOrder = order;
+        appliedCoupon = null;
+
+        if (checkoutModalInstance) checkoutModalInstance.hide();
+
+        document.getElementById("receiptOrderId").textContent = order.order_id;
+        document.getElementById("receiptDeliveryDate").textContent = order.slot;
+        document.getElementById("receiptPaymentMethod").textContent = order.payment;
+        document.getElementById("receiptTotalAmount").textContent = formatCurrency(order.total);
+        const trackLink = document.getElementById("trackPlacedOrderLink");
+        if (trackLink) trackLink.href = `orders.html?track=${encodeURIComponent(order.order_id)}`;
+
+        await renderCartPage();
+
+        successModalInstance = new bootstrap.Modal(document.getElementById("orderSuccessModal"));
+        successModalInstance.show();
+        showToast("Order Confirmed!", `Order #${order.order_id} placed and stock reserved.`, "success");
+      } catch (err) {
+        showToast("Checkout Failed", err.message || "Could not place order.", "danger");
+      }
+    }
+  </script>
+</body>
+</html>
